@@ -12,7 +12,7 @@ NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplay
 
 ## Main **playstreamation** system features:
 
-* Changes Raspberry Pi (with HDMI screen) into a security monitor *showing RTSP streams from IP cameras*
+* Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
 * Launches on system startup
     + hides system unnecessary information 
     + shows splash screen (that can be esyily replaced to own one)
