@@ -15,7 +15,7 @@ Main **player4cams** system features:
     + RTSP authentication data dependant on camera implementation - supported IP camera types:
         - Haso KG-1
         - Samsung Samsung SNZ-5200
-* Displaying information panel with current configuration and cameras connectivity:
+* Displaying *information panel with current configuration and cameras connectivity*:
     + checked by periodic ICMP ping request sent to each configured camera
     + contains graphical logo (that can be easily replaced)
 * Display of image from IP cameras in **3 different modes**:
@@ -30,5 +30,5 @@ Main **player4cams** system features:
         - LEFT = view stream from next camera (if applicable in selected mode)
         - RIGHT = view stream from next camera (if applicable in selected mode)
         - ENTER = enter viewing streams
-* Support for hardware watchdog on Raspberry Pi GPIO pin (if connected):
+* Support for *hardware watchdog* on Raspberry Pi GPIO pin (if connected):
     + attaching hardware watchdog may use board reset pin to reboot whole device if not fed on time
