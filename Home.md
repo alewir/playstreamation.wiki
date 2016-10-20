@@ -19,7 +19,7 @@ NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplay
 * Configuration of 1 **up to 4 IP cameras through webpage**:
     + camera address
     + RTSP port 
-    + RTSP authentication data dependant on camera implementation - supported IP camera types:
+    + RTSP stream authentication data (dependant on camera RTSP implementation) - supported IP camera types:
         - Haso KG-1
         - Samsung Samsung SNZ-5200
 * Displaying **information panel with current configuration and cameras connectivity**:
