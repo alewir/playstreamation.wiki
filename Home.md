@@ -15,7 +15,7 @@ NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplay
 * Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
 * Launches on system startup
     + hides the system behind
-    + shows splash screen (that can be esyily replaced to own one)
+    + shows splash screen (that can be easily replaced to own one)
 * Configuration of 1 **up to 4 IP cameras through webpage**:
     + camera address
     + RTSP port 
