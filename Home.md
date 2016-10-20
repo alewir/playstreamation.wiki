@@ -1,4 +1,4 @@
-**playstreamation - A Raspberry Pi based video monitoring system for multiple IP cameras**
+# playstreamation - A Raspberry Pi based video monitoring system for multiple IP cameras
 
 ***
 
@@ -8,7 +8,8 @@ NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplay
 
 ***
 
-Main **player4cams** system features:
+## Main **playstreamation** system features:
+
 * Changes Raspberry Pi into a security monitor showing RTSP streams from IP cameras
 * Launches on system startup
     + hides system unnecessary information 
