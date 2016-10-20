@@ -8,7 +8,7 @@ Main **player4cams** system features:
 * Changes Raspberry Pi into a security monitor showing RTSP streams from IP cameras
 * Launches on system startup
     + hides system unnecessary information 
-    + showing splash screen
+    + shows splash screen (that can be esyily replaced to own one)
 * Configuration of 1 **up to 4 IP cameras through webpage**:
     + camera address
     + RTSP port 
@@ -17,6 +17,7 @@ Main **player4cams** system features:
         - Samsung Samsung SNZ-5200
 * Displaying information panel with current configuration and cameras connectivity:
     + checked by periodic ICMP ping request sent to each configured camera
+    + contains graphical logo (that can be easily replaced)
 * Display of image from IP cameras in **3 different modes**:
     + single camera image - one at a time - switching between cameras manually
     + cyclic, automatic switching between configured cameras with configurable time interval
