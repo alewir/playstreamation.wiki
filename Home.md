@@ -1,4 +1,4 @@
-**mon4cams A Raspberry Pi based video monitoring system.**
+**mon4cams - A Raspberry Pi based video monitoring system.**
 
 This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
 
