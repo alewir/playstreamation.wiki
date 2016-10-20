@@ -21,7 +21,7 @@ NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplay
     + RTSP port 
     + RTSP stream authentication data (dependant on camera RTSP implementation) - supported IP camera types regarding authenticated streams:
         - Haso KG-1
-        - Samsung Samsung SNZ-5200
+        - Samsung SNZ-5200
 * Displaying **information panel with current configuration and cameras connectivity**:
     + checked by periodic ICMP ping request sent to each configured camera
     + contains graphical logo (that can be easily replaced)
