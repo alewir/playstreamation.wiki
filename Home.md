@@ -2,7 +2,9 @@
 
 This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
 
-NOTE: For camera streams playback and video decoding it uses Omxplayer so it may be considered an 'Omxplayer wrapper'.
+NOTE: For camera streams playback and video decoding it uses [popcornmix/omxplayer](https://github.com/popcornmix/omxplayer) so it may be considered an 'omxplayer wrapper'.
+
+***
 
 Main **player4cams** system features:
 * Changes Raspberry Pi into a security monitor showing RTSP streams from IP cameras
