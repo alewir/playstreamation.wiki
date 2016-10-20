@@ -1,1 +1,30 @@
-Configuration and playback/management system for up to 4 streams (RTSP, e.g. from IP cameras). Using popcornmix/omxplayer. Applicable for Raspbian.
+This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
+NOTE: For camera stream playback and video decoding it uses Omxplayer so it may be considered an 'Omxplayer wrapper'.
+
+Main **player4cams** system features:
+* Changes Raspberry Pi into a security monitor showing RTSP streams from IP cameras
+* Launches on system startup
+    + hides system unnecessary information 
+    + showing splash screen
+* Configuration of 1 **up to 4 IP cameras through webpage**:
+    + camera address
+    + RTSP port 
+    + RTSP authentication data dependant on camera implementation - supported IP camera types:
+        - Haso KG-1
+        - Samsung Samsung SNZ-5200
+* Displaying information panel with current configuration and cameras connectivity:
+    + checked by periodic ICMP ping request sent to each configured camera
+* Display of image from IP cameras in **3 different modes**:
+    + single camera image - one at a time - switching between cameras manually
+    + cyclic, automatic switching between configured cameras with configurable time interval
+    + showing all 4 streams at once in split screen
+* Support of **physical buttons** (if connected):
+    + handling events from 6 buttons (connected to Raspberry Pi GPIO pins) allow:
+        - ESC = exit to system information window
+        - UP = system reboot
+        - DOWN = changing cyclic switching interval (if applicable in selected mode)
+        - LEFT = view stream from next camera (if applicable in selected mode)
+        - RIGHT = view stream from next camera (if applicable in selected mode)
+        - ENTER = enter viewing streams
+* Support for hardware watchdog on Raspberry Pi GPIO pin (if connected):
+    + attaching hardware watchdog may use board reset pin to reboot whole device if not fed on time
