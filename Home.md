@@ -1,4 +1,4 @@
-**playstreamation - A Raspberry Pi based video monitoring system for IP cameras.**
+**playstreamation - A Raspberry Pi based video monitoring system for multiple IP cameras**
 
 This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
 
