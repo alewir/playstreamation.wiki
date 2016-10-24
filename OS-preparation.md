@@ -1,5 +1,3 @@
-# Configuration of Raspberry Pi 3 as monitor for remote IP cameras
-
 ## OS installation
 
 Using Raspberry Pi default distribution Raspbian.
