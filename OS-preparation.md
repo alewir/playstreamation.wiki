@@ -2,7 +2,8 @@
 
 ## OS installation
 
-Default system distribution Raspbian JESSIE - https://www.raspberrypi.org/downloads/raspbian/
+Using Raspberry Pi default distribution Raspbian.
+In this case JESSIE - https://www.raspberrypi.org/downloads/raspbian/
 
 ## Initial OS setup after installation (MANDATORY)
 
