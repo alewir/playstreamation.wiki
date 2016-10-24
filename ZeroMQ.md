@@ -6,7 +6,7 @@ And add the following parameter to the bottom of the config file: `$HOME/.wgetrc
 
     check_certificate=off
 
-Then execute following in 'haso' user home directory:
+Then execute following in *haso* user home directory:
 
     wget https://download.libsodium.org/libsodium/releases/libsodium-1.0.3.tar.gz
     tar -zxvf libsodium-1.0.3.tar.gz
