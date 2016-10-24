@@ -249,3 +249,5 @@ Then make that script executable and install it for init mode rc-s:
 ## External Watchdog - connected to Raspberry Pi `reset pin` (OPTIONAL)
 
 "Why do you need a external Hardware WatchDog on an Arduino or Raspberry Pi? The reason is the internal watchdog is disabled in the boot loader for the Arduino and the Raspberry Pi watchdog is unreliable and difficult to use." (source: http://www.switchdoc.com/dual-watchdog-timer).
+
+Check also internal Watchdog description [in here](https://github.com/alewir/playstreamation/wiki/Useful-information).
