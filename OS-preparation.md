@@ -92,7 +92,7 @@ or
     usermod -aG video haso
     reboot
 
-## Disk - using full space on SD card (MANDATORY)
+## Disk - using full space on SD card
 
 Invoke _Expand Filesystem_ through `raspi-config`.
 
