@@ -1,5 +1,6 @@
 # Build requirements
 
+   * Command line SVN client
    * Python 2.7 (v11+)
    * Tkinter library for GUI (https://docs.python.org/2/library/tkinter.html)
    * Django framework for configuration web application (https://www.djangoproject.com/)
