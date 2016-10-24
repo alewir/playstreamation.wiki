@@ -25,7 +25,7 @@ This `/etc/network/interfaces` example assigns three IP addresses to `eth0` (we'
 
     allow-hotplug wlan0
     iface wlan0 inet manual
-        wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf</verbatim>
+        wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
 An alias interface should not have `gateway` or `dns-nameservers`. Dynamic IP assignment is permissible.
 
