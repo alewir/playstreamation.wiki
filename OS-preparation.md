@@ -34,9 +34,7 @@ _daemontools_
 
     sudo apt-get install daemontools daemontools-run
 
-_ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration
-
-[detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
+_ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
 
 _TkImage_ library for Python 2.7
 
