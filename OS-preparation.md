@@ -36,7 +36,7 @@ _daemontools_
 
 _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration
 
-    [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
+detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
 
 _TkImage_ library for Python 2.7
 
