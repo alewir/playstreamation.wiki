@@ -28,6 +28,8 @@ Remove everything from _motd_ file
 
     sudo vim /etc/motd
 
+Press `d` so many times as necessary until file is empty, then pres `escape`, then `:wq` and confirm with `enter`.
+
 ### Create new user - *haso*
 
 Execute following commands:
