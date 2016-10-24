@@ -28,27 +28,27 @@ For initial installation one needs to:
 
 NOTE: For fully functioning system requires tools that are native for linux environment (so it will only partially work on Windows):
 
-   * daemontools - for system services management: (https://cr.yp.to/daemontools.html)
-   * omxplayer - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
+   * `daemontools` - for system services management: (https://cr.yp.to/daemontools.html)
+   * `omxplayer` - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
 
 # Operation & maintenance
 
 ## Setting correct system time (for logging purpose), e.g.:
 
-```sudo date -s "Thu Sep  8 6:55:00 UTC 2016"```
+`sudo date -s "Thu Sep  8 6:55:00 UTC 2016"`
 
 ## Default IP address of the RPi after installation
 
-   * address: 192.168.1.188
-   * netmask: 255.255.255.0
+   * address: `192.168.1.188`
+   * netmask: `255.255.255.0`
 
 ## Setting/changing serial number
 
-   * URL: adres_ip_monitora:8080/config/service
+   * URL: `ip_address_of_system:8080/config/service`
    * admin pass: *** (secret)
 
 ## Remote access (for maintenance)
 
-   * host: 192.168.100.199 (or an IP address displayed by the system information screen)
-   * user: haso (if default used)
-   * pass: haso25L
+   * host: `192.168.100.199` (or an IP address displayed by the system information screen)
+   * user: `haso` (if default used)
+   * pass: `haso25L`
