@@ -37,7 +37,7 @@ Setting correct system time (for logging purpose), e.g.:
 
 ```sudo date -s "Thu Sep  8 6:55:00 UTC 2016"```
 
-## ## ## Default IP address of the RPi after installation
+## Default IP address of the RPi after installation
 
 address: 192.168.1.188
 netmask: 255.255.255.0
@@ -47,7 +47,7 @@ Setting/changing serial number
 URL: adres_ip_monitora:8080/config/service
 admin pass: *** (secret)
 
-### ### ### Remote access (for maintenance)
+## Remote access (for maintenance)
 
 host: 192.168.100.199 (or an IP address displayed by the system information screen)
 user: haso (if default used)
