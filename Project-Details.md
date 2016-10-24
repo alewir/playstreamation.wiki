@@ -38,17 +38,21 @@ NOTE: For fully functioning system requires tools that are native for linux envi
 
 `sudo date -s "Thu Sep  8 6:55:00 UTC 2016"`
 
-## Default IP address of the RPi after installation
+## Default IP address of the RPi (`ip_address_of_system`) should be displayed on startup (on system information screen)
 
    * address: `192.168.1.188`
    * netmask: `255.255.255.0`
+
+## Changing IP address of monitor and cameras
+
+   * URL: `ip_address_of_system:8080/config/`
 
 ## Setting/changing serial number
 
    * URL: `ip_address_of_system:8080/config/service`
    * admin pass: `secret`
 
-## Remote access (for maintenance)
+## Remote access (for maintenance) through SSH
 
    * host: `192.168.100.199` (or an IP address displayed by the system information screen)
    * user: `haso` (if default used)
