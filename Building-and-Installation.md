@@ -1,31 +1,11 @@
-## Project setup for further development
+## Installation instructions
 
-Create directory for the project, go into it and invoke command command:
-
-    svn co https://github.com/alewir/playstreamation.git/trunk/ .
-
-Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
-
-Easy modification of both files types is possible with [JetBrains PyCharm IDE](https://www.jetbrains.com/pycharm/).
-
-No special setup is necessary. Just open directory containing checked out project files with IDE mentioned above.
-
-No building is necessary.
-
-## Installation instruction
-
-When creating more installations probably the easiest way to go is to use system image cloning tools.
-
-   - application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
-
-For full installation one needs to:
    1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
    1. Go into home dir of *haso* user prepared in pt.1 and execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
-NOTE: For fully functioning this system requires tools that are native for linux environment (so it will only partially work on Windows):
+*NOTE:* When creating more installations probably the easiest way to go is to use system image cloning tools.
 
-   * `daemontools` - for system services management (https://cr.yp.to/daemontools.html)
-   * `omxplayer` - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
+   - application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
 ## Operation & maintenance
 
@@ -50,3 +30,23 @@ It should be displayed on startup (on system information screen)
    * host: `192.168.100.199` (or `ip_address_of_system` - displayed on the system information screen at startup)
    * user: `haso` (if default used)
    * pass: `secret`
+
+## Project setup for further development
+
+Create directory for the project, go into it and invoke command command:
+
+    svn co https://github.com/alewir/playstreamation.git/trunk/ .
+
+Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
+
+Easy modification of both files types is possible with [JetBrains PyCharm IDE](https://www.jetbrains.com/pycharm/).
+
+No special setup is necessary. Just open directory containing checked out project files with IDE mentioned above.
+
+No building is necessary.
+
+*NOTE:* For full function this system requires tools that are native for linux environment (so it will only partially work on Windows):
+
+   * `daemontools` - for system services management (https://cr.yp.to/daemontools.html)
+   * `omxplayer` - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
+
