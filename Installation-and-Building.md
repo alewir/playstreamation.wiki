@@ -7,10 +7,10 @@
    * _SVN client_ - required by installation script to get system files from GitHub
    * _daemontools_ - required to run system as a service
    * _TkImage_ - library for images handling in TkInter from Python 2.7
-   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
-   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
-   * [pyping](https://github.com/certator/pyping) library for periodically checking IP cameras connectivity
-   * [pyzmq](https://github.com/zeromq/pyzmq)
+   * [Django](https://www.djangoproject.com/) - framework for creating configuration tool as a web application
+   * [Fysom](https://github.com/oxplot/fysom) - framework used to incorporate FSM pattern into system logic
+   * [pyping](https://github.com/certator/pyping) - library for periodically checking IP cameras connectivity
+   * [pyzmq](https://github.com/zeromq/pyzmq) - ZeroMQ binding for Python
 Other dependencies:
    * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel (should be present in Python 2.7)
 
