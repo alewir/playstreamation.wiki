@@ -56,7 +56,7 @@ Using version for: *Raspbian v4.1.13-v7+ #826*
     exec omxplayer --live --refresh --nativedeinterlace rtsp://"$1" &2>1
     exit 0
 
-### After omxplayer is closed the blank screen is displayed
+People have been reporting that sometimes it happens after omxplayer is closed that the blank screen is displayed. Possible workarounds:
 
 Kill with `SIGINT` and not `SIGKILL`.
 
