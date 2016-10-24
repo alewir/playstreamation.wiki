@@ -86,11 +86,11 @@ or
 
 ### Dependencies installation
 
-_SVN client_
+_SVN client_ - required by installation script
 
     sudo apt-get install subversion
 
-_daemontools_
+_daemontools_ - required to run system as a service
 
     sudo apt-get install daemontools daemontools-run
 
