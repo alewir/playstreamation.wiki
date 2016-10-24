@@ -17,13 +17,13 @@ Use command:
 
 Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
 
-Easy modification of both files types is possible with JetBrains PyCharm IDE (https://www.jetbrains.com/pycharm/).
+Easy modification of both files types is possible with [JetBrains PyCharm IDE](https://www.jetbrains.com/pycharm/).
 
 # Installation instruction
 
 When creating more installation it is assumed to use system image cloning tools.
 
-Application for cloning OS to SD card: Win32DiskImager (https://sourceforge.net/projects/win32diskimager/)
+Application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
 For initial installation one needs to:
    - prepare RaspbianOS: TODO
