@@ -20,25 +20,36 @@ Execute command:
       - ctrl+alt+backspace enabled
       - hostname = _playstreamation_
 
-_VI-Modified_ installation
-
-    sudo apt-get install vim
-
-_SVN client_ installation
-
-    sudo apt-get install subversion
-
-_daemontools_ installation
-
-    sudo apt-get install daemontools daemontools-run
-
-_TkImage_ library for Python 2.7 installation
-
-    sudo apt-get install python-imaging-tk
-
 Remove everything from _motd_ file
 
     sudo vim /etc/motd
+
+### Tools and dependencies installation
+
+_SVN client_
+
+    sudo apt-get install subversion
+
+_daemontools_
+
+    sudo apt-get install daemontools daemontools-run
+
+_ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration
+
+    [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
+
+_TkImage_ library for Python 2.7
+
+    sudo apt-get install python-imaging-tk
+
+_VI-Modified_ installation (OPTIONAL)
+
+    sudo apt-get install vim
+
+Following additional dependencies will be installed automatically by `install.sh` script:
+   * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel
+   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
+   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
 
 ## Create new user - *haso*
 
