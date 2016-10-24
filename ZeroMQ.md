@@ -27,7 +27,7 @@ Then execute following in *haso* user home directory:
     sudo make install
     sudo ldconfig
 
-## For C++ binding:
+### For C++ binding [OPTIONAL]
 
     cd /usr/include/
     sudo wget https://raw.githubusercontent.com/zeromq/cppzmq/master/zmq.hpp
