@@ -5,7 +5,7 @@ In this case JESSIE - https://www.raspberrypi.org/downloads/raspbian/
 
 ## Initial OS setup after installation
 
-Login with default user credentials:
+Log in with default user credentials:
 
     User: pi
     Pass: raspberry
