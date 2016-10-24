@@ -107,7 +107,7 @@ After about 5 seconds your program should run. You can start/stop it using
     $ svc -d /service/my-service
 
     # start it
-    $ svc -u /service/my-service</verbatim>
+    $ svc -u /service/my-service
 
 Example structure:
 
