@@ -10,6 +10,10 @@ This system can be loaded and used on Raspbian / Raspberry Pi (tested on version
 
 ***
 
+[Installation instructions](https://github.com/alewir/playstreamation/wiki/Building-and-Installation)
+
+***
+
 ## Main **playstreamation** system features:
 
 * Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
