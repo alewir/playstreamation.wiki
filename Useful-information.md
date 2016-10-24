@@ -48,64 +48,6 @@ Using version for: *Raspbian v4.1.13-v7+ #826*
     tar xzf 8188eu-v7-20151113.tar.gz
     ./install.sh
 
-## Raspberry Pi internal watchdog setup
-
-The BCM2835 System on a Chip that powers the Raspberry Pi has a WDT on board. It has 20 bits and counts down every 16us for a Wto of 16 seconds. This means you have to write to the internal WDT earlier than every 16 seconds, or the WDT will fire.
-
-The watchdog daemon is the simplest way for Raspbian to periodically tickle `/dev/watchdog`:
-
-    sudo apt-get install watchdog chkconfig
-    sudo chkconfig watchdog on
-    sudo update-rc.d watchdog defaults
-    sudo update-rc.d watchdog enable
-
-The watchdog daemon requires some configuration on the Raspberry Pi. Edit `/etc/watchdog.conf` to contain only:
-
-    watchdog-device = /dev/watchdog
-    watchdog-timeout = 14
-    realtime = yes
-    priority = 1
-    interval = 4</verbatim>
-
-User space heartbeat `systemd`. The great simplification of system utilities by `systemd` encompasses watchdog timers too. Edit `/etc/systemd/system.conf` and set:
-
-     RuntimeWatchdogSec=14
-
-Kernel watchdog device. Configure the kernel to expose the watchdog device. Set the parameters to the kernel module by creating a new file `/etc/modprobe.d/bcm2708_wdog.conf` containing:
-
-     alias char-major-10-130 bcm2708_wdog
-     alias char-major-10-131 bcm2708_wdog
-     options bcm2708_wdog heartbeat=14 nowayout=1
-
-Install the module just before it is used. The watchdog daemon on Debian allows for this in `/etc/default/watchdog`:
-
-     watchdog_module="bcm2708_wdog"
-
-Finally - Start watchdog service. This sets up the internal Raspberry Pi WatchDog:
-
-    sudo modprobe bcm2708_wdog ; sudo /etc/init.d/watchdog start
-
-Now run `lsmod` and look for the line in below. This verifies that the WatchDog module was loaded successfully:
-
-    bcm2708_wdog 3537 0
-
-Check operation in the system log. Here is the module activating `/dev/watchdog`:
-
-    bcm2708 watchdog, heartbeat=14 sec (nowayout=1)
-
-Here is the start of the watchdog daemon which writes the heart beats:
-
-    watchdog[]: starting daemon (5.12):
-    watchdog[]: int=4s realtime=yes sync=no soft=no mla=0 mem=0
-    watchdog[]: ping: no machine to check
-    watchdog[]: file: no file to check
-    watchdog[]: pidfile: no server process to check
-    watchdog[]: interface: no interface to check
-    watchdog[]: test=none(0) repair=none(0) alive=/dev/watchdog heartbeat=none temp=none to=root no_act=no
-    watchdog[]: hardware wartchdog identity: BCM2708
-
-*NOTE:* I couldn't finally make it working. I put it here because maybe someone will find out why it didn't work.
-
 ## Video streaming from IP camera
 
 *Omxplayer* is a video player specifically made for the Raspberry Pi's GPU made by Edgar (gimli) Hucek from the XBMC/Kodi project. It relies on the OpenMAX hardware acceleration API, which is the Broadcom's VideoCore officially supported API for GPU video/audio processing.
@@ -185,57 +127,6 @@ Example structure:
     |-- service-cfgviewer -> /service/cfgviewer
     \-- service-gpio -> /service/gpio
 
-## Raspberry Pi GPIO output control - heartbeat for external watchdog-a
-
-    import RPi.GPIO as GPIO
-    import time
-
-    GPIO.setmode(GPIO.BCM)
-
-    GPIO.setup(17, GPIO.OUT)
-    GPIO.setup(18, GPIO.OUT)
-
-    while True:
-       GPIO.output(17, True)
-       GPIO.output(18, False)
-       time.sleep(1)
-       GPIO.output(17, False)
-       GPIO.output(18, True)
-       time.sleep(1) 
-
-## Update/Upgrade of the system
-
-### Updating Packages
-
-    sudo apt-get update && sudo apt-get upgrade
-
-This updates the package list and upgrades all the packages. You can use the -y flag if you hate typing yes. After the kernel and all packages are upgraded, this command should show you:
-
-    0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded
-
-### Updating the Kernel
-
-    sudo apt-get update && sudo apt-get -y dist-upgrade
-
-This upgrades your linux kernel distribution. These are regularly released. You can see which version you have by running:
-
-    uname -a
-
-### Updating the Firmware
-
-    sudo rpi-update
-
-This upgrades the firmware as long as you have the Hexxeh script downloaded. It and instructions can be found [here](https://github.com/Hexxeh/rpi-update).
-
-## Updating OMXplayer
-
-Get the latest build [here](http://omxplayer.sconde.net/).
-
-    apt-get install libpcre3 fonts-freefont-ttf
-    apt-get install fbset
-    wget http://omxplayer.sconde.net/builds/omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb
-    dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
-
 ## Bluetooth on Raspberry Pi
 
 Install BT manager:
@@ -298,9 +189,60 @@ The output should look similar to this:
     [agent] Enter PIN code: 1234
     [CHG] Device 00:12:34:56:78:90 Paired: yes
     Pairing successful
-    [CHG] Device 00:12:34:56:78:90 Connected: no</verbatim>
+    [CHG] Device 00:12:34:56:78:90 Connected: no
 
-## ThightVNC for remote desktop access - maintenance/debug
+## Raspberry Pi GPIO output control - heartbeat for external watchdog-a
+
+    import RPi.GPIO as GPIO
+    import time
+
+    GPIO.setmode(GPIO.BCM)
+
+    GPIO.setup(17, GPIO.OUT)
+    GPIO.setup(18, GPIO.OUT)
+
+    while True:
+       GPIO.output(17, True)
+       GPIO.output(18, False)
+       time.sleep(1)
+       GPIO.output(17, False)
+       GPIO.output(18, True)
+       time.sleep(1) 
+
+## Update/Upgrade of the system
+
+### Updating Packages
+
+    sudo apt-get update && sudo apt-get upgrade
+
+This updates the package list and upgrades all the packages. You can use the -y flag if you hate typing yes. After the kernel and all packages are upgraded, this command should show you:
+
+    0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded
+
+### Updating the Kernel
+
+    sudo apt-get update && sudo apt-get -y dist-upgrade
+
+This upgrades your linux kernel distribution. These are regularly released. You can see which version you have by running:
+
+    uname -a
+
+### Updating the Firmware
+
+    sudo rpi-update
+
+This upgrades the firmware as long as you have the Hexxeh script downloaded. It and instructions can be found [here](https://github.com/Hexxeh/rpi-update).
+
+## Updating OMXplayer
+
+Get the latest build [here](http://omxplayer.sconde.net/).
+
+    apt-get install libpcre3 fonts-freefont-ttf
+    apt-get install fbset
+    wget http://omxplayer.sconde.net/builds/omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb
+    dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
+
+## `ThightVNC` remote desktop access - for system maintenance/debug
 
 *Get Pi IP Address for remote connection (for use later)*
 
@@ -350,3 +292,61 @@ Press `Ctrl+x`, then `y` to save and `Enter` to keep the same file name.
 *Reboot to test*
 
     sudo reboot
+
+## Raspberry Pi internal watchdog setup
+
+The BCM2835 System on a Chip that powers the Raspberry Pi has a WDT on board. It has 20 bits and counts down every 16us for a Wto of 16 seconds. This means you have to write to the internal WDT earlier than every 16 seconds, or the WDT will fire.
+
+The watchdog daemon is the simplest way for Raspbian to periodically tickle `/dev/watchdog`:
+
+    sudo apt-get install watchdog chkconfig
+    sudo chkconfig watchdog on
+    sudo update-rc.d watchdog defaults
+    sudo update-rc.d watchdog enable
+
+The watchdog daemon requires some configuration on the Raspberry Pi. Edit `/etc/watchdog.conf` to contain only:
+
+    watchdog-device = /dev/watchdog
+    watchdog-timeout = 14
+    realtime = yes
+    priority = 1
+    interval = 4
+
+User space heartbeat `systemd`. The great simplification of system utilities by `systemd` encompasses watchdog timers too. Edit `/etc/systemd/system.conf` and set:
+
+     RuntimeWatchdogSec=14
+
+Kernel watchdog device. Configure the kernel to expose the watchdog device. Set the parameters to the kernel module by creating a new file `/etc/modprobe.d/bcm2708_wdog.conf` containing:
+
+     alias char-major-10-130 bcm2708_wdog
+     alias char-major-10-131 bcm2708_wdog
+     options bcm2708_wdog heartbeat=14 nowayout=1
+
+Install the module just before it is used. The watchdog daemon on Debian allows for this in `/etc/default/watchdog`:
+
+     watchdog_module="bcm2708_wdog"
+
+Finally - Start watchdog service. This sets up the internal Raspberry Pi WatchDog:
+
+    sudo modprobe bcm2708_wdog ; sudo /etc/init.d/watchdog start
+
+Now run `lsmod` and look for the line in below. This verifies that the WatchDog module was loaded successfully:
+
+    bcm2708_wdog 3537 0
+
+Check operation in the system log. Here is the module activating `/dev/watchdog`:
+
+    bcm2708 watchdog, heartbeat=14 sec (nowayout=1)
+
+Here is the start of the watchdog daemon which writes the heart beats:
+
+    watchdog[]: starting daemon (5.12):
+    watchdog[]: int=4s realtime=yes sync=no soft=no mla=0 mem=0
+    watchdog[]: ping: no machine to check
+    watchdog[]: file: no file to check
+    watchdog[]: pidfile: no server process to check
+    watchdog[]: interface: no interface to check
+    watchdog[]: test=none(0) repair=none(0) alive=/dev/watchdog heartbeat=none temp=none to=root no_act=no
+    watchdog[]: hardware wartchdog identity: BCM2708
+
+*NOTE:* I couldn't finally make it working. I put it here because maybe someone will find out why it didn't work.
