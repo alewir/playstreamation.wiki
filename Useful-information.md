@@ -348,7 +348,7 @@ Press `Ctrl+x`, then `y` to save and `Enter` to keep the same file name.
 *Edit the permissions of this file to make it executable and active*
 
     sudo chmod 755 /etc/init.d/tightvncserver
-    sudo update-rc.d tightvncserver defaults</verbatim>
+    sudo update-rc.d tightvncserver defaults
 
 *Reboot to test*
 
