@@ -36,7 +36,7 @@ The above configuration is the previous traditional method that reflects the tra
 Nowadays `ifupdown` uses the ip utility from the `iproute2` package instead of `ifconfig`.
 The newer IP utility does not use the same concept of aliases or virtual interfaces. However, it supports assigning arbitrary names to the interfaces (they're called labels). `ifupdown` uses this feature to support aliased interfaces while using IP.
 
-## WIFI drivers on Raspberry Pi
+### WIFI drivers on Raspberry Pi
 
 Using `TP-Link TL-WN725N` as an example.
 
