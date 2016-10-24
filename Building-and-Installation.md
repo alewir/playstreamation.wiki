@@ -4,7 +4,7 @@
    * Python 2.7 (v11+)
    * [Tkinter](https://docs.python.org/2/library/tkinter.html) library for GUI 
    * [Django](https://www.djangoproject.com/) framework for configuration web application 
-   * ZeroMQ inter-process communication queue (requires `libsodium` library) for buttons event orchestration
+   * [ZeroMQ](https://github.com/alewir/playstreamation/wiki/ZeroMQ) inter-process communication queue (requires `libsodium` library) for buttons event orchestration
    * [Fysom](https://github.com/oxplot/fysom) framework to incorporate FSM pattern in system logic  
 
 # Code checkout
