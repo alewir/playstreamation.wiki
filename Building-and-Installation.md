@@ -1,7 +1,7 @@
 ## Installation instructions
 
    1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
-   1. Go into home dir of *haso* user prepared in pt.1 and execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
+   1. Go into home dir of *haso* user from pt.1 and execute all instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
 *NOTE:* When creating more installations probably the easiest way to go is to use system image cloning tools.
 
