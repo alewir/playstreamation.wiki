@@ -1,5 +1,3 @@
-# Build requirements and main dependencies
-
 ## Code checkout
 
 Use command:
