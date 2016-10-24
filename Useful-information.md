@@ -126,6 +126,8 @@ Example structure:
 
 ## Bluetooth on Raspberry Pi
 
+A BT module can be used to attach radio keyboard to control the *playstreamation* system.
+
 Install BT manager:
 
     sudo apt-get install bluetooth bluez-utils blueman
@@ -212,6 +214,8 @@ Example for blinking 2 diodes connected to pins 17 and 18:
 
 ## Raspberry Pi internal watchdog setup
 
+*IMPORTANT NOTE:* I couldn't finally make it work. I put it here because maybe someone will find out why it didn't work.
+
 The BCM2835 System on a Chip that powers the Raspberry Pi has a WDT on board. It has 20 bits and counts down every 16us for a Wto of 16 seconds. This means you have to write to the internal WDT earlier than every 16 seconds, or the WDT will fire.
 
 The watchdog daemon is the simplest way for Raspbian to periodically tickle `/dev/watchdog`:
@@ -265,8 +269,6 @@ Here is the start of the watchdog daemon which writes the heart beats:
     watchdog[]: interface: no interface to check
     watchdog[]: test=none(0) repair=none(0) alive=/dev/watchdog heartbeat=none temp=none to=root no_act=no
     watchdog[]: hardware wartchdog identity: BCM2708
-
-*NOTE:* I couldn't finally make it working. I put it here because maybe someone will find out why it didn't work.
 
 ## Update/Upgrade of the system
 
