@@ -86,7 +86,7 @@ or
 
 ### Dependencies installation
 
-_SVN client_ - required by installation script
+_SVN client_ - required by installation script to get system files from GitHub
 
     sudo apt-get install subversion
 
