@@ -4,7 +4,7 @@
 
 ***
 
-This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
+This is a Python/Bash based system that can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
 
 [Installation instructions](https://github.com/alewir/playstreamation/wiki/Building-and-Installation)
 
