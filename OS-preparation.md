@@ -5,6 +5,7 @@
 Default system distribution Raspbian JESSIE - https://www.raspberrypi.org/downloads/raspbian/
 
 Default user credentials (after installation):
+
     User: pi
     Pass: raspberry
 
@@ -42,14 +43,14 @@ Remove everything from _motd_ file
 
 Execute following commands:
 
-    `sudo su -`
-    `adduser haso`
-    `exit`
+    sudo su -
+    adduser haso
+    exit
 
 Default installation/maintenance *haso* account data:
 
-    `User: haso`
-    `Pass: secret`
+    User: haso
+    Pass: secret
 
 ## Making *haso* user a _sudoer_ (MANDATORY)
 
