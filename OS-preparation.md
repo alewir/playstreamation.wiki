@@ -82,7 +82,7 @@ or
     rm -rvf /home/pi
     exit
 
-## Necessary permissions for omxplayer process executed by _haso_ user(MANDATORY)
+## Necessary permissions for omxplayer process executed by _haso_ user (MANDATORY)
 
 (/dev/vchiq access error)
 
@@ -95,7 +95,7 @@ or
 
 *Get Pi IP Address for remote connection (for use later)*
 
-    `hostname -I`
+    hostname -I
 
 *Install [TightVncServer](http://www.tightvnc.com/licensing-tvnserver.php)*
 
@@ -131,7 +131,7 @@ The first time this is run you must enter a password and verify it. No need to e
      esac
      exit 0
 
-Press Ctrl+x, then y to save and Enter to keep the same file name.
+Press `Ctrl+x`, then `y` to save and `Enter` to keep the same file name.
 
 *Edit the permissions of this file to make it executable and active*
 
