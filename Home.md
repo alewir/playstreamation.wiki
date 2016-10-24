@@ -33,8 +33,8 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
     + single camera image - one at a time - switching between cameras manually
     + cyclic, automatic switching between configured cameras with configurable time interval
     + showing all 4 streams at once in split screen
-* Support of **physical buttons** (if connected):
-    + handling events from 6 buttons (connected to Raspberry Pi GPIO pins - OPTIONAL) allow:
+* Support of **physical buttons** (if connected - OPTIONAL):
+    + handling events from 6 buttons (connected to Raspberry Pi GPIO pins) allow:
         - ESC = exit to system information window
         - UP = system reboot
         - DOWN = changing cyclic switching interval (if applicable in selected mode)
