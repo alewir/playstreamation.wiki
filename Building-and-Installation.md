@@ -1,4 +1,4 @@
-## Project setup for development
+## Project setup for further development
 
 Create directory for the project, go into it and invoke command command:
 
