@@ -1,0 +1,352 @@
+Things described here need not to be applied. Many things from here are used by system source code (scripts). I is only here for informational reason - some useful O&M information gathered in one place.
+
+## Networking on Raspberry Pi
+
+### Configuration of multiple IP addresses (aliases) for single network interface
+
+This `/etc/network/interfaces` example assigns three IP addresses to `eth0` (we're actually using symbolic link here).
+
+    auto lo
+    iface lo inet loopback
+
+    auto eth0
+    allow-hotplug eth0
+    iface eth0 inet static
+       address 192.168.100.198
+       netmask 255.255.255.0
+       gateway 192.168.100.1
+       dns-nameservers 192.168.100.1
+
+    auto eth0:0
+    allow-hotplug eth0:0
+    iface eth0:0 inet static
+       address 192.168.1.3
+       netmask 255.255.255.0
+
+    allow-hotplug wlan0
+    iface wlan0 inet manual
+        wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf</verbatim>
+
+An alias interface should not have `gateway` or `dns-nameservers`; dynamic IP assignment is permissible.
+
+The above configuration is the previous traditional method that reflects the traditional use of ifconfig to configure network devices.
+
+`ifconfig` has introduced the concept of aliased or virtual interfaces. Those types of virtual interfaces have names of the form interface:integer and ifconfig treats them very similarly to real interfaces.
+
+Nowadays `ifupdown` uses the ip utility from the `iproute2` package instead of `ifconfig`.
+The newer IP utility does not use the same concept of aliases or virtual interfaces. However, it supports assigning arbitrary names to the interfaces (they're called labels). `ifupdown` uses this feature to support aliased interfaces while using IP.
+
+## WIFI drivers on Raspberry Pi
+
+Using `TP-Link TL-WN725N` as an example.
+
+Drivers can be downloaded [here](https://www.raspberrypi.org/forums/viewtopic.php?p=462982#p462982).
+
+Using version for: *Raspbian v4.1.13-v7+ #826*
+
+    wget https://dl.dropboxusercontent.com/u/80256631/8188eu-v7-20151113.tar.gz
+    tar xzf 8188eu-v7-20151113.tar.gz
+    ./install.sh
+
+## Raspberry Pi internal watchdog setup
+
+The BCM2835 System on a Chip that powers the Raspberry Pi has a WDT on board. It has 20 bits and counts down every 16us for a Wto of 16 seconds. This means you have to write to the internal WDT earlier than every 16 seconds, or the WDT will fire.
+
+The watchdog daemon is the simplest way for Raspbian to periodically tickle `/dev/watchdog`:
+
+    sudo apt-get install watchdog chkconfig
+    sudo chkconfig watchdog on
+    sudo update-rc.d watchdog defaults
+    sudo update-rc.d watchdog enable
+
+The watchdog daemon requires some configuration on the Raspberry Pi. Edit `/etc/watchdog.conf` to contain only:
+
+    watchdog-device = /dev/watchdog
+    watchdog-timeout = 14
+    realtime = yes
+    priority = 1
+    interval = 4</verbatim>
+
+User space heartbeat `systemd`. The great simplification of system utilities by `systemd` encompasses watchdog timers too. Edit `/etc/systemd/system.conf` and set:
+
+     RuntimeWatchdogSec=14
+
+Kernel watchdog device. Configure the kernel to expose the watchdog device. Set the parameters to the kernel module by creating a new file `/etc/modprobe.d/bcm2708_wdog.conf` containing:
+
+     alias char-major-10-130 bcm2708_wdog
+     alias char-major-10-131 bcm2708_wdog
+     options bcm2708_wdog heartbeat=14 nowayout=1
+
+Install the module just before it is used. The watchdog daemon on Debian allows for this in `/etc/default/watchdog`:
+
+     watchdog_module="bcm2708_wdog"
+
+Finally - Start watchdog service. This sets up the internal Raspberry Pi WatchDog:
+
+    sudo modprobe bcm2708_wdog ; sudo /etc/init.d/watchdog start
+
+Now run `lsmod` and look for the line in below. This verifies that the WatchDog module was loaded successfully:
+
+    bcm2708_wdog 3537 0
+
+Check operation in the system log. Here is the module activating `/dev/watchdog`:
+
+    bcm2708 watchdog, heartbeat=14 sec (nowayout=1)
+
+Here is the start of the watchdog daemon which writes the heart beats:
+
+    watchdog[]: starting daemon (5.12):
+    watchdog[]: int=4s realtime=yes sync=no soft=no mla=0 mem=0
+    watchdog[]: ping: no machine to check
+    watchdog[]: file: no file to check
+    watchdog[]: pidfile: no server process to check
+    watchdog[]: interface: no interface to check
+    watchdog[]: test=none(0) repair=none(0) alive=/dev/watchdog heartbeat=none temp=none to=root no_act=no
+    watchdog[]: hardware wartchdog identity: BCM2708
+
+*NOTE:* I couldn't finally make it working. I put it here because maybe someone will find out why it didn't work.
+
+## Video streaming from IP camera
+
+*Omxplayer* is a video player specifically made for the Raspberry Pi's GPU made by Edgar (gimli) Hucek from the XBMC/Kodi project. It relies on the OpenMAX hardware acceleration API, which is the Broadcom's VideoCore officially supported API for GPU video/audio processing.
+
+    #!/bin/bash
+    exec omxplayer --live --refresh --nativedeinterlace rtsp://"$1" &2>1
+    exit 0
+
+### After omxplayer is closed the blank screen is displayed
+
+Kill with `SIGINT` and not `SIGKILL`.
+
+    kill -2 <omxplayer.bin_pid>
+
+You can provoke the console framebuffer to be recreated with:
+
+    fbset -depth 8 && fbset -depth 16
+
+Or for this particular screen that was used (see above):
+
+    fbset -xres 1024 -yres 600 -depth 16
+
+Restart `xserver`.
+
+    sudo service lightdm restart
+
+## Application on Raspberry Pi as a service
+
+Install `daemontools`
+
+    apt-get install daemontools daemontools-run
+
+Create the service directory
+
+    mkdir -p /service/my-service
+
+Create the run script
+
+    cat > /service/my-service/run <<EOF
+    #!/bin/bash
+    exec python /home/pi/gpio.py
+    exit 0
+    EOF
+
+Make it executable
+ 
+    chmod 755 /service/my-service/run
+
+Create a symlink that directory into `/etc/service` so `daemontools` automatically (re)starts it:
+
+    cd /etc/service
+    ln -s /service/my-service .
+
+After about 5 seconds your program should run. You can start/stop it using
+
+    # stop it
+    $ svc -d /service/my-service
+
+    # start it
+    $ svc -u /service/my-service</verbatim>
+
+Example structure:
+
+    /service
+    |-- camviewer
+    |   |-- run
+    |   \-- supervise [error opening dir]
+    |-- cfgviewer
+    |   |-- run
+    |   \-- supervise [error opening dir]
+    \-- gpio
+        |-- run
+        \-- supervise [error opening dir]
+    
+    /etc/service/
+    |-- service-camviewer -> /service/camviewer
+    |-- service-cfgviewer -> /service/cfgviewer
+    \-- service-gpio -> /service/gpio
+
+## Raspberry Pi GPIO output control - heartbeat for external watchdog-a
+
+    import RPi.GPIO as GPIO
+    import time
+
+    GPIO.setmode(GPIO.BCM)
+
+    GPIO.setup(17, GPIO.OUT)
+    GPIO.setup(18, GPIO.OUT)
+
+    while True:
+       GPIO.output(17, True)
+       GPIO.output(18, False)
+       time.sleep(1)
+       GPIO.output(17, False)
+       GPIO.output(18, True)
+       time.sleep(1) 
+
+## Update/Upgrade of the system
+
+### Updating Packages
+
+    sudo apt-get update && sudo apt-get upgrade
+
+This updates the package list and upgrades all the packages. You can use the -y flag if you hate typing yes. After the kernel and all packages are upgraded, this command should show you:
+
+    0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded
+
+### Updating the Kernel
+
+    sudo apt-get update && sudo apt-get -y dist-upgrade
+
+This upgrades your linux kernel distribution. These are regularly released. You can see which version you have by running:
+
+    uname -a
+
+### Updating the Firmware
+
+    sudo rpi-update
+
+This upgrades the firmware as long as you have the Hexxeh script downloaded. It and instructions can be found [here](https://github.com/Hexxeh/rpi-update).
+
+## Updating OMXplayer
+
+Get the latest build [here](http://omxplayer.sconde.net/).
+
+    apt-get install libpcre3 fonts-freefont-ttf
+    apt-get install fbset
+    wget http://omxplayer.sconde.net/builds/omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb
+    dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
+
+## Bluetooth on Raspberry Pi
+
+Install BT manager:
+
+    sudo apt-get install bluetooth bluez-utils blueman
+
+This will install all necessary software. Than type..
+
+    lsusb
+
+The result will be something like this:
+
+    Bus 001 Device 001: ID 0000:0000 Vendor Desc.
+
+Now you have to find the correct device. When you found it, copy the ID without colon and write it into the `/sys/bus/usb/drivers/btusb/new_id`. In my case it was like:
+
+    echo "0b05 17cb" >> /sys/bus/usb/drivers/btusb/new_id
+
+or (by the way don&rsquo;t copy it, write it by yourself)
+
+    echo "0b05 17cb"" > /sys/bus/usb/drivers/btusb/new_id
+
+Now we will use a tool called modprobe which allows us to load modules on our running system.
+
+    modprobe -v btusb
+
+Almost done! Just edit the config with nano (save `crtl+o` ; quit `crtl+c`):
+
+    sudo vim /etc/default/bluetooth
+
+and copy the few lines below
+
+    HID2HCI _ENABLED=0
+    HID2HCI _UNDO=0
+    HIDD_ENABLED=1
+
+Restart bluetooth and you are ready to go!
+
+    sudo invoke-rc.d bluetooth restart
+
+The output should look similar to this:
+
+    # bluetoothctl 
+    [NEW] Controller 00:10:20:30:40:50 pi [default]
+    [bluetooth]# agent KeyboardOnly 
+    Agent registered
+    [bluetooth]# default-agent 
+    Default agent request successful
+    [bluetooth]# scan on
+    Discovery started
+    [CHG] Controller 00:10:20:30:40:50 Discovering: yes
+    [NEW] Device 00:12:34:56:78:90 myLino
+    [CHG] Device 00:12:34:56:78:90 LegacyPairing: yes
+    [bluetooth]# pair 00:12:34:56:78:90
+    Attempting to pair with 00:12:34:56:78:90
+    [CHG] Device 00:12:34:56:78:90 Connected: yes
+    [CHG] Device 00:12:34:56:78:90 Connected: no
+    [CHG] Device 00:12:34:56:78:90 Connected: yes
+    Request PIN code
+    [agent] Enter PIN code: 1234
+    [CHG] Device 00:12:34:56:78:90 Paired: yes
+    Pairing successful
+    [CHG] Device 00:12:34:56:78:90 Connected: no</verbatim>
+
+## ThightVNC for remote desktop access - maintenance/debug
+
+*Get Pi IP Address for remote connection (for use later)*
+
+    hostname -I
+
+*Install [TightVncServer](http://www.tightvnc.com/licensing-tvnserver.php)*
+
+    sudo apt-get update
+    sudo apt-get install tightvncserver
+    tightvncserver
+
+The first time this is run you must enter a password and verify it. No need to enter a view only password.
+
+*Open nano (text editor) to create a file to auto start Tight VNC Server*
+
+    sudo nano /etc/init.d/tightvncserver
+
+*Type in the following (or [copy and paste](http://raspberrypi.stackexchange.com/questions/4474/tightvnc-copy-paste-between-local-os-and-raspberry-pi))*
+
+    #!/bin/sh
+    # /etc/init.d/tightvncserver
+    # Set the VNCUSER variable to the name of the user to start tightvncserver under
+    VNCUSER='pi'
+    case "$1" in
+     start)
+       su $VNCUSER -c '/usr/bin/tightvncserver :1'
+       echo "Starting TightVNC server for $VNCUSER"
+       ;;
+     stop)
+       pkill Xtightvnc
+       echo "Tightvncserver stopped"
+       ;;
+     *)
+       echo "Usage: /etc/init.d/tightvncserver {start|stop}"
+       exit 1
+       ;;
+     esac
+     exit 0
+
+Press `Ctrl+x`, then `y` to save and `Enter` to keep the same file name.
+
+*Edit the permissions of this file to make it executable and active*
+
+    sudo chmod 755 /etc/init.d/tightvncserver
+    sudo update-rc.d tightvncserver defaults</verbatim>
+
+*Reboot to test*
+
+    sudo reboot
