@@ -10,7 +10,7 @@ Login with default user credentials:
     User: pi
     Pass: raspberry
 
-Execute command:
+Execute setup tool:
 
     sudo raspi-config
 
@@ -24,32 +24,7 @@ Remove everything from _motd_ file
 
     sudo vim /etc/motd
 
-### Tools and dependencies installation
-
-_SVN client_
-
-    sudo apt-get install subversion
-
-_daemontools_
-
-    sudo apt-get install daemontools daemontools-run
-
-_ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
-
-_TkImage_ library for Python 2.7
-
-    sudo apt-get install python-imaging-tk
-
-_VI-Modified_ installation (OPTIONAL)
-
-    sudo apt-get install vim
-
-Following additional dependencies will be installed automatically by `install.sh` script:
-   * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel
-   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
-   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
-
-## Create new user - *haso*
+### Create new user - *haso*
 
 Execute following commands:
 
@@ -94,12 +69,37 @@ or
 
 ### Update permissions for omxplayer process executed by _haso_ user
 
-(Without this you can get `/dev/vchiq` access related error.)
+*NOTE:* Without this one can get `/dev/vchiq` access related error.
 
     su -
     echo 'SUBSYSTEM=="vchiq",GROUP="video",MODE="0660"' > /etc/udev/rules.d/10-vchiq-permissions.rules
     usermod -aG video haso
     reboot
+
+### Tools and dependencies installation
+
+_SVN client_
+
+    sudo apt-get install subversion
+
+_daemontools_
+
+    sudo apt-get install daemontools daemontools-run
+
+_ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
+
+_TkImage_ library for Python 2.7
+
+    sudo apt-get install python-imaging-tk
+
+_VI-Modified_ installation (OPTIONAL)
+
+    sudo apt-get install vim
+
+*NOTE:* Following additional dependencies will be installed automatically by `install.sh` script:
+   * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel
+   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
+   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
 
 ## Disk - using full space on SD card
 
