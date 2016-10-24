@@ -150,7 +150,7 @@ You can now verify that the system is using the full capacity of the SD Card by 
 
 ### Basic video configuration 
 
-IMPORTANT: This is dependent on the screen you use. This example show setup for 10" HDMI IPS screen 1024x600 (https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html). 
+IMPORTANT: This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1024x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html). 
 
 Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present):
 
