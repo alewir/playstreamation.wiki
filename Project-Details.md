@@ -56,6 +56,6 @@ It should be displayed on startup (on system information screen)
 
 ## Remote access (for maintenance) through SSH
 
-   * host: `192.168.100.199` (or `ip_address_of_system` - displayed by the system information screen)
+   * host: `192.168.100.199` (or `ip_address_of_system` - displayed on the system information screen at startup)
    * user: `haso` (if default used)
    * pass: `secret`
