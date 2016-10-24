@@ -34,12 +34,12 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
     + cyclic, automatic switching between configured cameras with configurable time interval
     + showing all 4 streams at once in split screen
 * Support of **physical buttons** (if connected):
-    + handling events from 6 buttons (connected to Raspberry Pi GPIO pins) allow:
+    + handling events from 6 buttons (connected to Raspberry Pi GPIO pins - OPTIONAL) allow:
         - ESC = exit to system information window
         - UP = system reboot
         - DOWN = changing cyclic switching interval (if applicable in selected mode)
         - LEFT = view stream from next camera (if applicable in selected mode)
         - RIGHT = view stream from next camera (if applicable in selected mode)
         - ENTER = enter viewing streams
-* Support for **hardware watchdog** on Raspberry Pi GPIO pin (if connected):
-    + attaching hardware watchdog may use board reset pin to reboot whole device if not fed on time
+* Support for **hardware watchdog** on Raspberry Pi GPIO pin (if connected - OPTIONAL):
+    + hardware watchdog may use board reset pin to reboot whole device if not fed on time
