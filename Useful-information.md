@@ -27,9 +27,9 @@ This `/etc/network/interfaces` example assigns three IP addresses to `eth0` (we'
     iface wlan0 inet manual
         wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf</verbatim>
 
-An alias interface should not have `gateway` or `dns-nameservers`; dynamic IP assignment is permissible.
+An alias interface should not have `gateway` or `dns-nameservers`. Dynamic IP assignment is permissible.
 
-The above configuration is the previous traditional method that reflects the traditional use of ifconfig to configure network devices.
+The above configuration is the previous traditional method that reflects the traditional use of `ifconfig` to configure network devices.
 
 `ifconfig` has introduced the concept of aliased or virtual interfaces. Those types of virtual interfaces have names of the form interface:integer and ifconfig treats them very similarly to real interfaces.
 
