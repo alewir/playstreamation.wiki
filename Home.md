@@ -4,13 +4,13 @@
 
 ***
 
-This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
-
-*NOTE:* For camera streams playback and video decoding it uses [popcornmix/omxplayer](https://github.com/popcornmix/omxplayer) so it may be considered an 'omxplayer wrapper'.
+[Installation instructions](https://github.com/alewir/playstreamation/wiki/Building-and-Installation)
 
 ***
 
-[Installation instructions](https://github.com/alewir/playstreamation/wiki/Building-and-Installation)
+This system can be loaded and used on Raspbian / Raspberry Pi (tested on version 3).
+
+*NOTE:* For camera streams playback and video decoding it uses [popcornmix/omxplayer](https://github.com/popcornmix/omxplayer) so it may be considered an 'omxplayer wrapper'.
 
 ***
 
