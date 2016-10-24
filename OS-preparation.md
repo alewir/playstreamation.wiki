@@ -88,16 +88,6 @@ or
 
 _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
 
-*NOTE:* Additionally following dependencies will be installed automatically by `install.sh` script:
-   * _SVN client_ - required by installation script to get system files from GitHub
-   * _daemontools_ - required to run system as a service
-   * _TkImage_ - library for images handling in TkInter from Python 2.7
-   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
-   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
-   * [pyping](https://github.com/certator/pyping) library for periodically checking IP cameras connectivity
-Other dependencies:
-   * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel (should be present in Python 2.7)
-
 ## Disk - using full space on SD card
 
 Invoke _Expand Filesystem_ through `raspi-config`.
