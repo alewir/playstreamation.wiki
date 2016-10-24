@@ -113,14 +113,11 @@ Example structure:
 
     /service
     |-- camviewer
-    |   |-- run
-    |   \-- supervise [error opening dir]
+    |   \-- run
     |-- cfgviewer
-    |   |-- run
-    |   \-- supervise [error opening dir]
+    |   \-- run
     \-- gpio
-        |-- run
-        \-- supervise [error opening dir]
+        \-- run
     
     /etc/service/
     |-- service-camviewer -> /service/camviewer
