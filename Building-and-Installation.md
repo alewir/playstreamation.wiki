@@ -21,12 +21,12 @@ Easy modification of both files types is possible with [JetBrains PyCharm IDE](h
 
 # Installation instruction
 
-When creating more installations it is assumed to use system image cloning tools.
+When creating more installations probably the easiest way to go to use system image cloning tools.
 
-Application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
+   - application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
-For initial installation one needs to:
-   - prepare RaspbianOS: TODO
+For full installation one needs to:
+   - prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
    - in home dir of user prepared in previous instruction point, execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
 NOTE: For fully functioning system requires tools that are native for linux environment (so it will only partially work on Windows):
