@@ -9,7 +9,9 @@
 
 # Code checkout
 
-svn co https://github.com/alewir/playstreamation.git/trunk/ .
+Use command:
+
+    svn co https://github.com/alewir/playstreamation.git/trunk/ .
 
 # Project setup
 
