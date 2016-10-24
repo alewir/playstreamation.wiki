@@ -18,7 +18,7 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
 
 * Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
 * Launches on system startup
-    + hides the system behind
+    + hides the OS
     + shows splash screen (that can be easily replaced to own one)
 * Configuration of 1 **up to 4 IP cameras through webpage**:
     + camera address
