@@ -13,7 +13,7 @@ svn co https://github.com/alewir/playstreamation.git/trunk/ .
 
 # Project setup
 
-Most of the system logics is realized as (*.py) and Bash (*.sh) scripts.
+Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
 
 Easy modification of both files types is possible with JetBrains PyCharm IDE (https://www.jetbrains.com/pycharm/).
 
