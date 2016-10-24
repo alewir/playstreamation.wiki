@@ -26,19 +26,15 @@ When creating more installations probably the easiest way to go is to use system
    - application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
 For full installation one needs to:
-   1.  prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
-   1. in home dir of user prepared in previous instruction point, execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
+   1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
+   1. Go into home dir of *haso* user prepared in pt.1 and execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
-NOTE: For fully functioning system requires tools that are native for linux environment (so it will only partially work on Windows):
+NOTE: For fully functioning this system requires tools that are native for linux environment (so it will only partially work on Windows):
 
    * `daemontools` - for system services management (https://cr.yp.to/daemontools.html)
    * `omxplayer` - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
 
 # Operation & maintenance
-
-## Setting correct system time (for logging purpose), e.g.:
-
-`sudo date -s "Thu Sep  8 6:55:00 UTC 2016"`
 
 ## Default IP address of the RPi
 
