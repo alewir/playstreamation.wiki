@@ -10,6 +10,8 @@ Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
 
 Easy modification of both files types is possible with [JetBrains PyCharm IDE](https://www.jetbrains.com/pycharm/).
 
+No special setup is necessary. Just open directory containing checked out project files with IDE mentioned above.
+
 ## Installation instruction
 
 When creating more installations probably the easiest way to go is to use system image cloning tools.
