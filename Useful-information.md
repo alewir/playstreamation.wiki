@@ -66,7 +66,7 @@ You can provoke the console framebuffer to be recreated with:
 
     fbset -depth 8 && fbset -depth 16
 
-Or for this particular screen that was used in this project (see `OS Preparation` section):
+Or for this particular screen that was used in this project (see `OS preparation` section):
 
     fbset -xres 1024 -yres 600 -depth 16
 
