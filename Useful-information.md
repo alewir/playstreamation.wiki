@@ -1,4 +1,4 @@
-Things described here need not to be applied. Many things from here are used by system source code (scripts). It is stored here purely for informational reasons => some useful O&M information gathered in one place.
+Things described here need not to be applied. Some things described here are used by system source code (scripts). It is stored here purely for informational reasons => some useful O&M information gathered in one place.
 
 ## Networking on Raspberry Pi
 
