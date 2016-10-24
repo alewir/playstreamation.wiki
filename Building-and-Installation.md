@@ -21,7 +21,7 @@ Easy modification of both files types is possible with [JetBrains PyCharm IDE](h
 
 # Installation instruction
 
-When creating more installation it is assumed to use system image cloning tools.
+When creating more installations it is assumed to use system image cloning tools.
 
 Application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
