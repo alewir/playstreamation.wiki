@@ -85,7 +85,7 @@ or
 
 ### Update permissions for omxplayer process executed by _haso_ user
 
-(/dev/vchiq access error)
+(Without this you can get `/dev/vchiq` access related error.)
 
     su -
     echo 'SUBSYSTEM=="vchiq",GROUP="video",MODE="0660"' > /etc/udev/rules.d/10-vchiq-permissions.rules
