@@ -2,9 +2,9 @@ Things described here need not to be applied. Some things described here are use
 
 ## Networking on Raspberry Pi
 
-### Configuration example for multiple IP addresses (aliases) for single network interface
+### Configuration example for multiple IP addresses (aliases)
 
-This `/etc/network/interfaces` file assigns three IP addresses to interface `eth0`.
+This `/etc/network/interfaces` file assigns three IP addresses to single interface `eth0`.
 
     auto lo
     iface lo inet loopback
