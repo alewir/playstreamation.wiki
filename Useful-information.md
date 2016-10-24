@@ -1,5 +1,9 @@
 Things described here need not to be applied. Some things described here are used by system source code (scripts). It is stored here purely for informational reasons => some useful O&M information gathered in one place.
 
+## Setting correct system time (for logging purpose), e.g.:
+
+`sudo date -s "Thu Sep  8 6:55:00 UTC 2016"`
+
 ## Networking on Raspberry Pi
 
 ### Configuration example for multiple IP addresses (aliases)
