@@ -37,7 +37,10 @@ Then execute following in 'haso' user home directory:
     cd /usr/local/lib
     ls
 
-You should see `libsodium.so` and `libzmq.so` after the last command $ ls. If you see all those files then we can call it as successful installation.
+You should see `libsodium.so` and `libzmq.so` after the last command `ls`.
+If you see all those files then we can call it as successful installation.
+
+# Installing `pyzmq` binding
 
     sudo apt-get install python-dev python-pip
     sudo pip install pyzmq
