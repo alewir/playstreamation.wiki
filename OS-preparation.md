@@ -86,21 +86,12 @@ or
 
 ### Dependencies installation
 
-_SVN client_ - required by installation script to get system files from GitHub
-
-    sudo apt-get install subversion
-
-_daemontools_ - required to run system as a service
-
-    sudo apt-get install daemontools daemontools-run
-
 _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
 
-_TkImage_ library for Python 2.7
-
-    sudo apt-get install python-imaging-tk
-
-*NOTE:* Following additional dependencies will be installed automatically by `install.sh` script:
+*NOTE:* Additionally following dependencies will be installed automatically by `install.sh` script:
+   * _SVN client_ - required by installation script to get system files from GitHub
+   * _daemontools_ - required to run system as a service
+   * _TkImage_ - library for images handling in TkInter from Python 2.7
    * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
    * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
    * [pyping](https://github.com/certator/pyping) library for periodically checking IP cameras connectivity
