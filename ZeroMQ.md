@@ -12,7 +12,7 @@ Then execute following in *haso* user home directory:
     tar -zxvf libsodium-1.0.3.tar.gz
     cd libsodium-1.0.3/
     sudo ./configure
-    sudo ./configure
+    sudo ./configure  # intentional
     sudo make
     sudo make install
 
