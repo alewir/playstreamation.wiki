@@ -1,4 +1,4 @@
-# Build requirements
+# Build requirements and main dependencies
 
    * Command line SVN client
    * Python 2.7 (v11+)
