@@ -4,7 +4,7 @@ Things described here need not to be applied. Some things described here are use
 
 ### Configuration example for multiple IP addresses (aliases) for single network interface
 
-This `/etc/network/interfaces` file assigns three IP addresses to interface `eth0` (we're actually using symbolic link to `interfaces` file in *playstreamation*).
+This `/etc/network/interfaces` file assigns three IP addresses to interface `eth0`.
 
     auto lo
     iface lo inet loopback
