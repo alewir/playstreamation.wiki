@@ -45,10 +45,10 @@ NOTE: For fully functioning system requires tools that are native for linux envi
 ## Setting/changing serial number
 
    * URL: `ip_address_of_system:8080/config/service`
-   * admin pass: *** (secret)
+   * admin pass: `secret`
 
 ## Remote access (for maintenance)
 
    * host: `192.168.100.199` (or an IP address displayed by the system information screen)
    * user: `haso` (if default used)
-   * pass: `haso25L`
+   * pass: `secret`
