@@ -47,7 +47,7 @@ Default account data is:
 
 ### Make *haso* user a _sudoer_
 
-Add *haso* do group *sudo*:
+Add *haso* to *sudo* group:
 
     sudo adduser haso sudo
 
