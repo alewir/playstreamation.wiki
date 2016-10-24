@@ -188,13 +188,13 @@ Edit `/boot/cmdline.txt` and add `logo.nologo` parameter like this:
 
 #### Hide Raspberry log output information at boot
 
-Edit `/boot/cmdline.txt` - add `quet`, and update `loglevel=3` & `console=tty3` parameters like this:
+Edit `/boot/cmdline.txt` - add `quiet`, and update `loglevel=3` & `console=tty3` parameters like this:
 
-    logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait loglevel=3 quet</verbatim>
+    logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait loglevel=3 quiet
 
 #### Install *fbi* application
 
-This program displays images using the Linux framebuffer device. Supported formats: PhotoCD, jpeg, ppm, gif, tiff, xwd, bmp, png. It tries to use ImageMagick 's convert for unknown file formats.
+This program displays images using the Linux framebuffer device. Supported formats: PhotoCD, jpeg, ppm, gif, tiff, xwd, bmp, png. It tries to use ImageMagick's convert for unknown file formats.
 
     apt-get install fbi
 
