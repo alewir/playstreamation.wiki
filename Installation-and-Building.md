@@ -3,9 +3,19 @@
    1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
    1. Go into home dir of *haso* user from pt.1 and execute all instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
-*NOTE:* When creating more installations probably the easiest way to go is to use system image cloning tools.
+*NOTE:* Following dependencies should be installed automatically by `install.sh` script mentioned above:
+   * _SVN client_ - required by installation script to get system files from GitHub
+   * _daemontools_ - required to run system as a service
+   * _TkImage_ - library for images handling in TkInter from Python 2.7
+   * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
+   * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
+   * [pyping](https://github.com/certator/pyping) library for periodically checking IP cameras connectivity
+   * [pyzmq](https://github.com/zeromq/pyzmq)
+Other dependencies:
+   * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel (should be present in Python 2.7)
 
-   - application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
+*NOTE:* When creating more installations probably the easiest way to go is to use system image cloning tools.
+   * application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
 ## Operation & maintenance
 
