@@ -182,13 +182,13 @@ or this, alternative version (quiet=better):
 
 #### Hide Raspberry Logo at boot
 
-Edit `/boot/cmdline.txt` and add 'logo.nologo' parameter like this:
+Edit `/boot/cmdline.txt` and add `logo.nologo` parameter like this:
 
     logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
 
 #### Hide Raspberry log output information at boot
 
-Edit `/boot/cmdline.txt` - add 'quet', 'loglevel=3' & set 'console=tty3' parameters like this:
+Edit `/boot/cmdline.txt` - add `quet`, and update `loglevel=3` & `console=tty3` parameters like this:
 
     logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait loglevel=3 quet</verbatim>
 
