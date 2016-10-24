@@ -38,10 +38,12 @@ Execute following commands:
     adduser haso
     exit
 
-Default installation/maintenance *haso* account data:
+Default account data is:
 
     User: haso
     Pass: secret
+
+*NOTE:* Installation scripts and the system itself depends on this username.
 
 ### Make *haso* user a _sudoer_
 
