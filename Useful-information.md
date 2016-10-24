@@ -4,7 +4,7 @@ Things described here need not to be applied. Some things described here are use
 
 ### Configuration of multiple IP addresses (aliases) for single network interface
 
-This `/etc/network/interfaces` example assigns three IP addresses to `eth0` (we're actually using symbolic link here).
+This `/etc/network/interfaces` example assigns three IP addresses to `eth0` (we're actually using symbolic link in *playstreamation*).
 
     auto lo
     iface lo inet loopback
