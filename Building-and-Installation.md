@@ -1,16 +1,16 @@
-## Code checkout
+## Project setup for development
 
-Use command:
+Create directory for the project, go into it and invoke command command:
 
     svn co https://github.com/alewir/playstreamation.git/trunk/ .
-
-## Project setup
 
 Most of the system logics is realized as (`*.py`) and Bash (`*.sh`) scripts.
 
 Easy modification of both files types is possible with [JetBrains PyCharm IDE](https://www.jetbrains.com/pycharm/).
 
 No special setup is necessary. Just open directory containing checked out project files with IDE mentioned above.
+
+No building is necessary.
 
 ## Installation instruction
 
