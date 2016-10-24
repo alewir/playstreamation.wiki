@@ -103,7 +103,7 @@ _TkImage_ library for Python 2.7
 *NOTE:* Following additional dependencies will be installed automatically by `install.sh` script:
    * [Django](https://www.djangoproject.com/) framework for configuration tool (web application)
    * [Fysom](https://github.com/oxplot/fysom) framework used to incorporate FSM pattern in system logic
-
+   * [pyping](https://github.com/certator/pyping) library for periodically checking IP cameras connectivity
 Other dependencies:
    * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel (should be present in Python 2.7)
 
