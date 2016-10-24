@@ -1,4 +1,4 @@
-## OS installation
+## Operating System installation
 
 Using Raspberry Pi default distribution Raspbian.
 In this case JESSIE - https://www.raspberrypi.org/downloads/raspbian/
