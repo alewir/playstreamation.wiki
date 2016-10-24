@@ -291,7 +291,7 @@ This upgrades your linux kernel distribution. These are regularly released. You 
 
 This upgrades the firmware as long as you have the Hexxeh script downloaded. It and instructions can be found [here](https://github.com/Hexxeh/rpi-update).
 
-## Updating OMXplayer
+### Updating OMXplayer
 
 Get the latest build [here](http://omxplayer.sconde.net/).
 
