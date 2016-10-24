@@ -42,7 +42,3 @@ This step is only needed for further development with C++.
 You should see `libsodium.so` and `libzmq.so` after the last command `ls`.
 If you see all those files then we can call it as successful installation.
 
-# Installing `pyzmq` for Python binding
-
-    sudo apt-get install python-dev python-pip
-    sudo pip install pyzmq
