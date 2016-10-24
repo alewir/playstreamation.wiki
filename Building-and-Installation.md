@@ -2,10 +2,10 @@
 
    * Command line SVN client
    * Python 2.7 (v11+)
-   * Tkinter library for GUI (https://docs.python.org/2/library/tkinter.html)
-   * Django framework for configuration web application (https://www.djangoproject.com/)
-   * ZeroMQ inter-process communication queue (requires libsodium library) for buttons event orchiestration
-   * Fysom framework to incorporate FSM pattern in system logic (https://github.com/oxplot/fysom) 
+   * [Tkinter](https://docs.python.org/2/library/tkinter.html) library for GUI 
+   * [Django](https://www.djangoproject.com/) framework for configuration web application 
+   * ZeroMQ inter-process communication queue (requires `libsodium` library) for buttons event orchestration
+   * [Fysom](https://github.com/oxplot/fysom) framework to incorporate FSM pattern in system logic  
 
 # Code checkout
 
@@ -27,11 +27,11 @@ Application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net
 
 For initial installation one needs to:
    - prepare RaspbianOS: TODO
-   - in home dir of user prepared in previous instruction point, execute instructions from following file: https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh 
+   - in home dir of user prepared in previous instruction point, execute instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
 NOTE: For fully functioning system requires tools that are native for linux environment (so it will only partially work on Windows):
 
-   * `daemontools` - for system services management: (https://cr.yp.to/daemontools.html)
+   * `daemontools` - for system services management (https://cr.yp.to/daemontools.html)
    * `omxplayer` - for capturing and playback of RTSP streams (http://omxplayer.sconde.net) 
 
 # Operation & maintenance
