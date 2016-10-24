@@ -191,7 +191,11 @@ The output should look similar to this:
     Pairing successful
     [CHG] Device 00:12:34:56:78:90 Connected: no
 
-## Raspberry Pi GPIO output control - heartbeat for external watchdog
+## Raspberry Pi GPIO output control
+
+GPIO output control is used as a heartbeat for feeding external watchdog.
+
+Example for blinking 2 diodes connected to pins 17 and 18:
 
     import RPi.GPIO as GPIO
     import time
