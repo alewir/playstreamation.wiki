@@ -29,6 +29,8 @@ Then execute following in *haso* user home directory:
 
 ### For C++ binding [OPTIONAL]
 
+This step is only needed for further development with C++.
+
     cd /usr/include/
     sudo wget https://raw.githubusercontent.com/zeromq/cppzmq/master/zmq.hpp
 
