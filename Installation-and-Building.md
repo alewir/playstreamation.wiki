@@ -3,7 +3,9 @@
    1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
    1. Go into home dir of *haso* user from pt.1 and execute all instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
 
-*NOTE:* Following dependencies should be installed automatically by `install.sh` script mentioned above:
+### Information about dependencies
+
+Following dependencies should be installed automatically by `install.sh` script mentioned above:
    * _SVN client_ - required by installation script to get system files from GitHub
    * _daemontools_ - required to run system as a service
    * _TkImage_ - library for images handling in TkInter from Python 2.7
