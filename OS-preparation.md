@@ -97,17 +97,20 @@ Invoke _Expand Filesystem_ through `raspi-config`.
 
 ### Basic video configuration 
 
-*IMPORTANT:* This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1024x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html). 
+*IMPORTANT:* This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1060x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html - NOTE: there is an error in resolution description on store page). 
 
 Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present):
 
     disable_overscan=1
-    framebuffer_width=1024
+    framebuffer_width=1060
     framebuffer_height=600
     hdmi_group=2
     hdmi_mode=87
-    hdmi_cvt=1024 600 60 3 0 0 1
+    hdmi_cvt=1060 600 60 3 0 0 1
     hdmi_drive=2
+    gpu_mem=256
+
+NOTE: 256MB of GPU mem allows playback of 4 streams in up to HD resolution (not Full HD).
 
 ### Disabling screen saver
 
