@@ -60,7 +60,7 @@ or
 
 *Allow file modification*
 
-    chmod 640 /etc/sudoers
+    sudo chmod 640 /etc/sudoers
 
 *Add the line at the end of above file*
 
@@ -68,7 +68,7 @@ or
 
 *Revert to original file permissions*
 
-    chmod 440 /etc/sudoers
+    sudo chmod 440 /etc/sudoers
 
 ### Remove default Raspbian user
     sudo su -
@@ -146,7 +146,7 @@ Edit `/boot/cmdline.txt` - add `quiet`, and update `loglevel=3` & `console=tty3`
 
 This program displays images using the Linux framebuffer device. Supported formats: PhotoCD, jpeg, ppm, gif, tiff, xwd, bmp, png. It tries to use ImageMagick's convert for unknown file formats.
 
-    apt-get install fbi
+    sudo apt-get install fbi
 
 Copy your custom splash image to `/etc/` and name it `splash.jpg` (we're actually using symbolic link here).
 
