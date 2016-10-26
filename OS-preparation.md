@@ -97,7 +97,7 @@ Invoke _Expand Filesystem_ through `raspi-config`.
 
 ### Basic video configuration 
 
-*IMPORTANT:* This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1060x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html - NOTE: there is an error in resolution description on store page). 
+*IMPORTANT:* This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1060x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html - *NOTE:* there is an error in resolution description on store page). 
 
 Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present):
 
