@@ -110,7 +110,7 @@ Edit `/boot/config.txt` and set following parameters (change existing or add as 
     hdmi_drive=2
     gpu_mem=256
 
-NOTE: 256MB of GPU mem allows playback of 4 streams in up to HD resolution (not Full HD).
+*NOTE:* Allocating 256MB of GPU mem allows playback of 4 streams in up to HD resolution (not Full HD).
 
 ### Disabling screen saver
 
