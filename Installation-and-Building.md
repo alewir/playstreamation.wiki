@@ -46,6 +46,10 @@ It should be displayed on startup (on system information screen)
 
 ## Project setup for further development
 
+Install GIT or SVN, e.g.:
+
+    sudo apt-get install subversion
+
 Create directory for the project, go into it and invoke command command:
 
     svn co https://github.com/alewir/playstreamation.git/trunk/ .
