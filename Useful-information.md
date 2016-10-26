@@ -2,9 +2,15 @@
 
 ## Setting correct system time
 
-It is only required for well functioning logging purpose. Example command format is:
+It is only required for well functioning logging purpose.
 
-`sudo date -s "Thu Sep  8 6:55:00 UTC 2016"`
+Command for setting time zone:
+
+    sudo dpkg-reconfigure tzdata
+
+Setting time example command:
+
+    sudo date -s "Thu Sep  8 6:55:00 UTC 2016"
 
 ## Networking on Raspberry Pi
 
