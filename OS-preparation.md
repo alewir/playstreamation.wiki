@@ -150,7 +150,7 @@ This program displays images using the Linux framebuffer device. Supported forma
 
 Copy your custom splash image to `/etc/` and name it `splash.jpg` (we're actually using symbolic link here).
 
-Next, create an init.d script called `asplashscreen` in `/etc/init.d/`.
+Next, create an `init.d` script called `asplashscreen` in `/etc/init.d/`.
 
 *NOTE:* I chose `asplashscreen` with an `a` at the beginning to be sure it starts first.
 
