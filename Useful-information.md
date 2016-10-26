@@ -8,7 +8,7 @@ Command for setting time zone:
 
     sudo dpkg-reconfigure tzdata
 
-Setting time example command:
+Setting UTC reference time command example:
 
     sudo date -s "Thu Sep  8 6:55:00 UTC 2016"
 
