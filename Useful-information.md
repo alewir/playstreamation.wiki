@@ -316,7 +316,7 @@ Get the latest build [here](http://omxplayer.sconde.net/).
     sudo apt-get install libpcre3 fonts-freefont-ttf
     sudo apt-get install fbset
     wget http://omxplayer.sconde.net/builds/omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb
-    dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
+    sudo dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
 
 ## `ThightVNC` remote desktop access - for system maintenance/debug
 
