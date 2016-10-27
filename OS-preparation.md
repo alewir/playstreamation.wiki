@@ -120,7 +120,7 @@ Edit file `/etc/kbd/config` and set values:
     BLANK_DPMS=off
     POWERDOWN_TIME=0
 
-In file `/etc/rc.local` before add following line before `exit 0`:
+In file `/etc/rc.local` add following line before `exit 0`:
 
     /usr/bin/setterm -blank 0 -powersave off -powerdown 0
 
