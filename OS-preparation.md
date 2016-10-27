@@ -18,6 +18,7 @@ Execute setup tool:
    * Update settings:
       - _Expand Filesystem_
       - hostname = _playstreamation_
+      - set correct timezone and locale
 
 _VI-Modified_ installation
 
