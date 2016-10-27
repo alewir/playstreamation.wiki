@@ -144,60 +144,6 @@ Edit `/boot/cmdline.txt` - add `quiet`, and update `loglevel=3` & `console=tty3`
 
     logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait loglevel=3 quiet
 
-#### Install *fbi* application
-
-This program displays images using the Linux framebuffer device. Supported formats: PhotoCD, jpeg, ppm, gif, tiff, xwd, bmp, png. It tries to use ImageMagick's convert for unknown file formats.
-
-    sudo apt-get install fbi
-
-Copy your custom splash image to `/etc/` and name it `splash.jpg` (we're actually using symbolic link here).
-
-Next, create an `init.d` script called `asplashscreen` in `/etc/init.d/`.
-
-*NOTE:* I chose `asplashscreen` with an `a` at the beginning to be sure it starts first.
-
-    #! /bin/sh
-    ### BEGIN INIT INFO
-    # Provides:          asplashscreen
-    # Required-Start:
-    # Required-Stop:
-    # Should-Start:      
-    # Default-Start:     S
-    # Default-Stop:
-    # Short-Description: Show custom splashscreen
-    # Description:       Show custom splashscreen
-    ### END INIT INFO
-
-    do_start () {
-      /usr/bin/fbi -T 1 -noverbose -a /etc/splash.jpg
-      exit 0
-    }
-
-    case "$1" in
-      start|"")
-        do_start
-        ;;
-      restart|reload|force-reload)
-        echo "Error: argument '$1' not supported" >&2
-        exit 3
-        ;;
-      stop)
-        # No-op
-        ;;
-      status)
-        exit 0
-        ;;
-      *)
-        echo "Usage: asplashscreen [start|stop]" >&2
-        exit 3
-        ;;
-    esac
-
-Then make that script executable and install it for init mode rc-s:
-
-    sudo chmod a+x /etc/init.d/asplashscreen
-    sudo insserv /etc/init.d/asplashscreen
-
 ## External Watchdog - connected to Raspberry Pi `reset pin` (OPTIONAL)
 
 "Why do you need a external Hardware WatchDog on an Arduino or Raspberry Pi? The reason is the internal watchdog is disabled in the boot loader for the Arduino and the Raspberry Pi watchdog is unreliable and difficult to use." (source: http://www.switchdoc.com/dual-watchdog-timer).
