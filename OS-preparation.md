@@ -124,13 +124,9 @@ Edit file `/etc/kbd/config` and set values:
     BLANK_DPMS=off
     POWERDOWN_TIME=0
 
-In file `/etc/rc.local` add following line before `exit 0`:
+Edit `/boot/cmdline.txt` and add `consoleblank=0` parameter like this:
 
-    /usr/bin/setterm -blank 0 -powersave off -powerdown 0
-
-or this, alternative version (quiet=better):
-
-    sh -c '/usr/bin/setterm -blank 0 -powersave off -powerdown 0 < /dev/console > /dev/console 2>&1'
+    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait plymouth.ignore-serial-consoles consoleblank=0
 
 ### Loading screen related setup
 
@@ -138,13 +134,13 @@ or this, alternative version (quiet=better):
 
 Edit `/boot/cmdline.txt` and add `logo.nologo` parameter like this:
 
-    logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
+    logo.nologo dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait plymouth.ignore-serial-consoles consoleblank=0
 
 #### Hide Raspberry log output information at boot
 
-Edit `/boot/cmdline.txt` - add `quiet`, and update `loglevel=3` & `console=tty3` parameters like this:
+Edit `/boot/cmdline.txt` - add `quiet` and `loglevel=3` and update & `console=tty3` parameters like this:
 
-    logo.nologo dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait loglevel=3 quiet
+    logo.nologo dwc_otg.lpm_enable=0 console=serial0,115200 console=tty3 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet plymouth.ignore-serial-consoles consoleblank=0 loglevel=3
 
 ## External Watchdog - connected to Raspberry Pi `reset pin` (OPTIONAL)
 
