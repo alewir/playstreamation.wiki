@@ -73,6 +73,9 @@ or
     sudo chmod 440 /etc/sudoers
 
 ### Remove default Raspbian user
+
+Log out and log in again as *haso* user.
+
     sudo su -
     deluser pi
     rm -rvf /home/pi
