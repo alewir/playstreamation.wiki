@@ -130,7 +130,7 @@ or this, alternative version (quiet=better):
 
     sh -c '/usr/bin/setterm -blank 0 -powersave off -powerdown 0 < /dev/console > /dev/console 2>&1'
 
-### Loading screen with branding logo
+### Loading screen related setup
 
 #### Hide Raspberry Logo at boot
 
