@@ -32,7 +32,10 @@ This `/etc/network/interfaces` file assigns three IP addresses to single interfa
     auto eth0:0
     allow-hotplug eth0:0
     iface eth0:0 inet static
-       address 192.168.1.3
+       link-speed 100
+       link-duplex full
+       ethernet-autoneg off
+       address 192.168.1.188
        netmask 255.255.255.0
 
     allow-hotplug wlan0
