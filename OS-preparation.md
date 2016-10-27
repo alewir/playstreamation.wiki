@@ -101,7 +101,9 @@ _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for bu
 
 ### Basic video configuration 
 
-*IMPORTANT:* This is dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1060x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html - *NOTE:* there is an error in resolution description on store page). 
+*NOTE:* This will be dependent on the screen you use. This example assumes using *10" HDMI IPS screen 1060x600* (e.g. https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html - *NOTE:* there is an error in resolution description on store page).
+
+Following settings were verified and work with standard FullHD HDMI monitors to - just lowering it's resolution so that playing 4 streams at once becomes possible. (When using default setting there is screen flickering but there mostly is just a black screen visible.)
 
 Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present):
 
