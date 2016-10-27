@@ -313,8 +313,8 @@ This upgrades the firmware as long as you have the Hexxeh script downloaded. It 
 
 Get the latest build [here](http://omxplayer.sconde.net/).
 
-    apt-get install libpcre3 fonts-freefont-ttf
-    apt-get install fbset
+    sudo apt-get install libpcre3 fonts-freefont-ttf
+    sudo apt-get install fbset
     wget http://omxplayer.sconde.net/builds/omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb
     dpkg -i omxplayer_x.x.x~gitxxxxxxxx~xxxxxxxx_armhf.deb 
 
