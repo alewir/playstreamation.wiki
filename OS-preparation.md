@@ -2,7 +2,7 @@
 
 Using Raspberry Pi default distribution Raspbian OS.
 
-For the moment of creating this instruction it is *JESSIE* from https://www.raspberrypi.org/downloads/raspbian/
+For the moment of creating this instruction it is *JESSIE* (`2016-09-23-raspbian-jessie.img`) from https://www.raspberrypi.org/downloads/raspbian/
 
 ## Initial OS setup after installation
 
