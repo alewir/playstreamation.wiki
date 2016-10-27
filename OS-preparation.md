@@ -19,6 +19,8 @@ Execute setup tool:
       - _Expand Filesystem_
       - hostname = _playstreamation_
       - set correct timezone and locale
+      - disable automatic logging in as 'pi' user
+      - select option of logging in to CLI
 
 _VI-Modified_ installation
 
