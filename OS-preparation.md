@@ -33,6 +33,8 @@ Press `d` so many times as necessary until file is empty, then press `escape` an
 
 ### Create new user - *haso*
 
+*NOTE:* For using `su -` root password needs to be set with `sudo passwd` command.
+
 Execute following commands:
 
     sudo su -
