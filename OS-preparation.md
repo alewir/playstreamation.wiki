@@ -15,10 +15,8 @@ Execute setup tool:
 
     sudo raspi-config
 
-   * Select option I18n - and update _keyboard_ settings:
-      - generic 105
-      - english / english
-      - ctrl+alt+backspace enabled
+   * Update settings:
+      - _Expand Filesystem_
       - hostname = _playstreamation_
 
 _VI-Modified_ installation
@@ -93,10 +91,6 @@ Log out and log in again as *haso* user.
 ### Dependencies installation
 
 _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
-
-## Disk - using full space on SD card
-
-Invoke _Expand Filesystem_ through `raspi-config`.
 
 ## Screen & Video
 
