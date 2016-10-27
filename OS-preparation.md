@@ -61,6 +61,8 @@ or
 
 ### Allow *haso* user executing _sudo_ without _root password_
 
+*NOTE:* in version after 10.2016 there is a new file `/etc/sudoers.d/010_pi-nopasswd` used instead of `/etc/sudoers`.
+
 *Allow file modification*
 
     sudo chmod 640 /etc/sudoers
