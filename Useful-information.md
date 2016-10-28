@@ -85,7 +85,7 @@ Or for this particular screen that was used in this project (see `OS preparation
 
     fbset -xres 1024 -yres 600 -depth 16
 
-Restart `xserver`.
+Restart `xserver` (before Pixel was introduced).
 
     sudo service lightdm restart
 
