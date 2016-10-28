@@ -416,3 +416,7 @@ Once it is done reboot the system with the following command:
 You can now verify that the system is using the full capacity of the SD Card by entering the following command:
 
     df -h
+
+## List of opened files by the system
+
+lsof -c omxplayer -c python -c bash -c sh
