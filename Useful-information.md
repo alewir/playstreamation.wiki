@@ -341,7 +341,7 @@ The first time this is run you must enter a password and verify it. No need to e
     #!/bin/sh
     # /etc/init.d/tightvncserver
     # Set the VNCUSER variable to the name of the user to start tightvncserver under
-    VNCUSER='pi'
+    VNCUSER='haso'
     case "$1" in
      start)
        su $VNCUSER -c '/usr/bin/tightvncserver :1'
