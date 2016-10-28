@@ -419,4 +419,8 @@ You can now verify that the system is using the full capacity of the SD Card by 
 
 ## List of opened files by the system
 
-lsof -c omxplayer -c python -c bash -c sh
+    `lsof -c omxplayer -c python -c bash -c sh`
+
+## GPU allocated memory
+
+    `sudo vcdbg reloc`
