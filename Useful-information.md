@@ -93,15 +93,15 @@ Restart `xserver` (before Pixel was introduced).
 
 Install `daemontools`
 
-    apt-get install daemontools daemontools-run
+    sudo apt-get install daemontools daemontools-run
 
 Create the service directory
 
-    mkdir -p /service/my-service
+    sudo mkdir -p /service/my-service
 
 Create the run script
 
-    cat > /service/my-service/run <<EOF
+    sudo cat > /service/my-service/run <<EOF
     #!/bin/bash
     exec python /home/pi/gpio.py
     exit 0
@@ -114,15 +114,15 @@ Make it executable
 Create a symlink that directory into `/etc/service` so `daemontools` automatically (re)starts it:
 
     cd /etc/service
-    ln -s /service/my-service .
+    sudo ln -s /service/my-service .
 
 After about 5 seconds your program should run. You can start/stop it using
 
     # stop it
-    $ svc -d /service/my-service
+    svc -d /service/my-service
 
     # start it
-    $ svc -u /service/my-service
+    svc -u /service/my-service
 
 Example structure:
 
@@ -135,9 +135,9 @@ Example structure:
         \-- run
     
     /etc/service/
-    |-- service-camviewer -> /service/camviewer
-    |-- service-cfgviewer -> /service/cfgviewer
-    \-- service-gpio -> /service/gpio
+    |-- camviewer -> /service/camviewer [link]
+    |-- cfgviewer -> /service/cfgviewer [link]
+    \-- gpio -> /service/gpio [link]
 
 ## Bluetooth on Raspberry Pi
 
