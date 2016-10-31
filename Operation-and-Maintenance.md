@@ -14,7 +14,7 @@ It should be displayed on startup (on system information screen)
    * URL: `ip_address_of_system:8080/config/service`
    * admin pass: `secret`
 
-*NOTE:* This password can be changed by editing following file and changing constant `ADMIN_PASS`.
+*NOTE:* This password can be changed by editing following file and replacing value of constant `ADMIN_PASS`.
 
     camviewer/cfgviewer/cfgpanel/constants.py`
 
