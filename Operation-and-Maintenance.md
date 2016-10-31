@@ -1,5 +1,3 @@
-## Operation & maintenance
-
 ### Default IP address of the RPi
 
 It should be displayed on startup (on system information screen)
