@@ -19,9 +19,9 @@ Then execute following in *haso* user home directory:
 # Installing `ZMQ`
 
     cd ..
-    wget http://download.zeromq.org/zeromq-4.1.3.tar.gz
-    tar -zxvf zeromq-4.1.3.tar.gz
-    cd zeromq-4.1.3/
+    wget http://download.zeromq.org/zeromq-4.1.4.tar.gz
+    tar -zxvf zeromq-4.1.4.tar.gz
+    cd zeromq-4.1.4/
     sudo ./configure
     sudo make
     sudo make install
