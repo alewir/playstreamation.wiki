@@ -36,8 +36,7 @@ This step is only needed for further development with C++.
 
 ## Checking after the installation of both packages
 
-    cd /usr/local/lib
-    ls
+    ls -al /usr/local/lib
 
 You should see `libsodium.so` and `libzmq.so` after the last command `ls`.
 If you see all those files then we can call it as successful installation.
