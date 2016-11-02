@@ -45,10 +45,24 @@ to set *roor* password and then:
     adduser haso
     exit
 
-Default account data is:
+Out should be something like this (default account data):
 
-    User: haso
-    Pass: secret
+    Adding user `haso' ...
+    Adding new group `haso' (1001) ...
+    Adding new user `haso' (1001) with group `haso' ...
+    Creating home directory `/home/haso' ...
+    Copying files from `/etc/skel' ...
+    Enter new UNIX password: secret
+    Retype new UNIX password: secret
+    passwd: password updated successfully
+    Changing the user information for haso
+    Enter the new value, or press ENTER for the default
+            Full Name []: Haso Service User
+            Room Number []:
+            Work Phone []:
+            Home Phone []:
+            Other []:
+    Is the information correct? [Y/n]
 
 *NOTE:* Installation scripts and the system itself depends on this username.
 
