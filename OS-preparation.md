@@ -47,7 +47,7 @@ to set *roor* password and then:
 
 Output should look somewhat like this:
 
-*NOTE:* Installation scripts and the system itself depends on username this username.
+*NOTE:* Installation scripts and the system itself depends on this particular username.
 
     Adding user `haso' ...
     Adding new group `haso' (1001) ...
