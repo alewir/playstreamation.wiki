@@ -37,10 +37,6 @@ Press `d` so many times as necessary until file is empty, then press `escape` an
 
 Execute following commands:
 
-    sudo passwd 
-
-to set *roor* password and then:
-
     sudo su -
     adduser haso
     exit
@@ -105,7 +101,7 @@ Log out and log in again as *haso* user.
 
 *NOTE:* Without this one can get `/dev/vchiq` access related error.
 
-    su -
+    sudo su -
     echo 'SUBSYSTEM=="vchiq",GROUP="video",MODE="0660"' > /etc/udev/rules.d/10-vchiq-permissions.rules
     usermod -aG video haso
     reboot
