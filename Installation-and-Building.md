@@ -19,7 +19,7 @@ Following dependencies should be installed automatically by `install.sh` script 
 Other used dependencies:
    * [TkInter](https://docs.python.org/2/library/tkinter.html) library for GUI - system information panel (should be present in Python 2.7)
 
-*NOTE:* When creating more installations on many Raspberry Pi instances, probably the easiest way to go is to use system image cloning tools. In such case one should skip step `Expand Filesystem` from *OS preparation* section and do it on all copies as the last step.
+*NOTE:* When creating more installations on many Raspberry Pi instances, probably the easiest way to go is to use system image cloning tools.
 
    * application for cloning OS to SD card: [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/).
 
