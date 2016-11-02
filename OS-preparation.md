@@ -118,15 +118,19 @@ This will be dependent on the screen you use.
 
 *IMPORTANT:* The application and configuration example below assumes using *10" HDMI IPS screen 1060x600*: https://botland.com.pl/wyswietlacze-ips/4218-ekran-ips-10-1024x600-z-zasilaczem-dla-raspberry-pi.html (yes, there is an error in resolution description on store page). However following settings were verified to work with a couple of standard FullHD HDMI PC monitors and TVs too.
 
-Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present):
+Edit `/boot/config.txt` and set following parameters (change existing or add as new if were not present; leave the rest unchanged):
 
     disable_overscan=1
+
     framebuffer_width=1060
     framebuffer_height=600
+
     hdmi_group=2
     hdmi_mode=87
     hdmi_cvt=1060 600 60 3 0 0 1
+
     hdmi_drive=2
+
     gpu_mem=256
 
 *NOTE:* While using default Raspberry Pi settings in `/boot/config.txt` and Full HD monitor, there was some screen flickering but there mostly was a black screen visible instead of streams playback. This was because resolution was too high for Raspberry Pi to play 4 streams at once (too few video memory probably). Also the resolution you use must be applicable for the screen you use. 1060x600 (used above) wasn't for my Samsung TV. I had to use HD:1280x720 with it instead.
