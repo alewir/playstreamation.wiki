@@ -16,7 +16,7 @@ Execute setup tool:
     sudo raspi-config
 
    * Update settings:
-      - _Expand Filesystem_
+      - _Expand Filesystem_ NOTE: In case of creating more instances of monitors based on *playstreamation* by cloning SD cars one should skip this now and do it on all instances as last steps after the cloning (to adjust filesystem to each SD card separately).
       - hostname = _playstreamation_
       - set correct timezone and locale
       - disable automatic logging in as `pi` user
