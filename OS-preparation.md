@@ -45,7 +45,8 @@ to set *roor* password and then:
     adduser haso
     exit
 
-Out should be something like this (default account data):
+Out should be something like this:
+*NOTE:* Installation scripts and the system itself depends on username this username.
 
     Adding user `haso' ...
     Adding new group `haso' (1001) ...
@@ -63,8 +64,6 @@ Out should be something like this (default account data):
             Home Phone []:
             Other []:
     Is the information correct? [Y/n]
-
-*NOTE:* Installation scripts and the system itself depends on this username.
 
 ### Make *haso* user a _sudoer_
 
