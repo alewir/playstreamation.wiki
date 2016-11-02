@@ -16,11 +16,10 @@ Execute setup tool:
     sudo raspi-config
 
    * Update settings:
-      - _Expand Filesystem_ NOTE: In case of creating more instances of monitors based on *playstreamation* by cloning SD cars one should skip this now and do it on all instances as last steps after the cloning (to adjust filesystem to each SD card separately).
+      - boot options => B1 Console (requiring user to login)
       - hostname = _playstreamation_
-      - set correct timezone and locale
-      - disable automatic logging in as `pi` user
-      - select option of logging in to CLI
+      - i18n options => set correct timezone and locale (e.g. en_US.UTF-8), keyboard layout
+      - _Expand Filesystem_ NOTE: In case of creating more instances of monitors based on *playstreamation* by cloning SD cars one should skip this now and do it on all instances as last steps after the cloning (to adjust filesystem to each SD card separately).
 
 _VI-Modified_ installation
 
