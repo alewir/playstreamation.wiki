@@ -1,6 +1,6 @@
 ## Installation instructions
 
-Prerequisites: Internet connection is required (access to GitHub) for installation procedure.
+Prerequisites: Internet connection must be working on the device (access to GitHub) for installation procedure.
 
    1. Prepare RaspbianOS according to [instructions here](https://github.com/alewir/playstreamation/wiki/OS-preparation)
    1. Go into home dir of *haso* user from pt.1 and execute all instructions from: [install.sh](https://github.com/alewir/playstreamation/blob/master/root/home/haso/install.sh). 
