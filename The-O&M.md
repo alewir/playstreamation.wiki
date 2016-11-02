@@ -18,7 +18,7 @@ It should be displayed on startup (on system information screen)
 
 *NOTE:* This password can be changed by editing following file and replacing value of constant `ADMIN_PASS`.
 
-    camviewer/cfgviewer/cfgpanel/constants.py`
+    camviewer/cfgviewer/cfgpanel/constants.py
 
 ### Remote access (for maintenance) through SSH
 
