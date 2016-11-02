@@ -45,7 +45,7 @@ to set *roor* password and then:
     adduser haso
     exit
 
-Out should be something like this:
+Output should look somewhat like this:
 
 *NOTE:* Installation scripts and the system itself depends on username this username.
 
