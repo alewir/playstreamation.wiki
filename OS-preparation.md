@@ -46,6 +46,7 @@ to set *roor* password and then:
     exit
 
 Out should be something like this:
+
 *NOTE:* Installation scripts and the system itself depends on username this username.
 
     Adding user `haso' ...
