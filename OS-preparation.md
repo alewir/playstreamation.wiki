@@ -37,6 +37,10 @@ Press `d` so many times as necessary until file is empty, then press `escape` an
 
 Execute following commands:
 
+    sudo passwd 
+
+to set *roor* password and then:
+
     sudo su -
     adduser haso
     exit
