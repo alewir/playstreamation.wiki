@@ -110,6 +110,12 @@ Log out and log in again as *haso* user.
 
 _ZeroMQ_ inter-process communication queue (requires `libsodium` library) for buttons event orchestration - [detailed installation instruction](https://github.com/alewir/playstreamation/wiki/ZeroMQ)
 
+## Memory - SWAP size
+
+Change the size in `/etc/dphys-swapfile` - set:
+
+    CONF_SWAPFILE=1000
+
 ## Screen & Video
 
 ### Basic video configuration 
