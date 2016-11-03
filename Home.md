@@ -27,7 +27,7 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
         - Samsung SNZ-5200
 * Displaying **information panel with current configuration and cameras connectivity**:
     + checked by periodic ICMP ping request sent to each configured camera
-    + contains graphical logo (that can be easily replaced)
+    + contains graphical/branding logo (that can be easily replaced)
 * Display of image from IP cameras in **3 different modes**:
     + single camera image - one at a time - switching between cameras manually
     + cyclic, automatic switching between configured cameras with configurable time interval
