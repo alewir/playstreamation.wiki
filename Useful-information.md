@@ -12,6 +12,10 @@ Setting UTC reference time command example:
 
     sudo date -s "Thu Sep  8 6:55:00 UTC 2016"
 
+## Remove service from *init.d*
+
+    sudo update-rc.d -f <e.g. asplashscreen> remove
+
 ## Networking on Raspberry Pi
 
 ### Configuration example for multiple IP addresses (aliases)
