@@ -43,6 +43,6 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
 * **Software watchdog** for displayed video streams:
      + periodically checks if stream-display processes are running and restarts them if hang or down, gives reliable surveillance system
 * Support for external **hardware watchdog** (if connected - OPTIONAL):
-    + hardware watchdog may use board reset pin to reboot whole device if not fed on time on Raspberry Pi GPIO pin
-    + thus can be used in embedded systems / devices
+    + hardware watchdog may use board reset pin to reboot whole device when system hangs
+    + thus can be used in embedded systems / devices with limited controllers (no keyboard, no mouse)
 
