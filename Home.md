@@ -14,7 +14,7 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
 
 ***
 
-## Main *playstreamation* system (value-added) features:
+## Main *playstreamation* system (value added) features:
 
 * Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
 * Launches on system startup
