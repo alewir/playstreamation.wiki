@@ -18,7 +18,7 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
 
 * Changes Raspberry Pi (with HDMI screen) into a security monitor **showing RTSP streams from IP cameras**
 * Launches on system startup
-    + hides the OS / clean splash screen
+    + hides the OS; clean splash screen
 * Configuration of 1 **up to 4 IP cameras through webpage**:
     + camera address
     + RTSP port 
@@ -40,5 +40,9 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
         - LEFT = view stream from next camera (if applicable in selected mode)
         - RIGHT = view stream from next camera (if applicable in selected mode)
         - ENTER = enter viewing streams
+* **Software watchdog** for displayed video streams:
+     + periodically checks if stream-display processes are running and restarts them if hang or down, gives reliable surveillance system
 * Support for external **hardware watchdog** (if connected - OPTIONAL):
     + hardware watchdog may use board reset pin to reboot whole device if not fed on time on Raspberry Pi GPIO pin
+    + thus can be used in embedded systems / devices
+
