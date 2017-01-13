@@ -25,6 +25,7 @@ This is a Python/Bash based system that can be loaded and used on Raspbian / Ras
     + RTSP stream authentication data (dependant on camera RTSP implementation) - supported IP camera types regarding authenticated streams:
         - Haso KG-1
         - Samsung SNZ-5200
+        - LevelOne FCS-1091 
 * Displaying **information panel with current configuration and cameras connectivity**:
     + checked by periodic ICMP ping request sent to each configured camera
     + contains graphical/branding logo (that can be easily replaced)
